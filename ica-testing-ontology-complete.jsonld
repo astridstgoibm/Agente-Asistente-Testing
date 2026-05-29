@@ -1,0 +1,397 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "attributes": "sro:attributes",
+    "identityKey": "sro:identityKey",
+    "humanRef": "sro:humanRef",
+    "invariant": "sro:invariant",
+    "hasState": {
+      "@id": "sro:hasState",
+      "@type": "@id"
+    },
+    "initialState": {
+      "@id": "sro:initialState",
+      "@type": "@id"
+    },
+    "terminalStates": {
+      "@id": "sro:terminalStates",
+      "@type": "@id"
+    },
+    "relatesTo": {
+      "@id": "sro:relatesTo",
+      "@type": "@id"
+    },
+    "emitsEvent": {
+      "@id": "sro:emitsEvent",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "sro:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "sro:to",
+      "@type": "@id"
+    },
+    "precondition": "sro:precondition",
+    "postcondition": "sro:postcondition",
+    "Entity": "sro:Entity",
+    "Operation": "sro:Operation",
+    "State": "sro:State"
+  },
+  "@graph": [
+    {
+      "id": "sro:ICAAssistant",
+      "type": "Entity",
+      "name": "ICAAssistant",
+      "description": "Base entity for Intelligent Conversational Assistants",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "assistantType": "SDLC_BUILD_TEST|SDLC_DISCOVERY|SDLC_DEPLOY_MANAGE|SDLC_DESIGN|PROJECT_MANAGEMENT|WORKDAY|SALESFORCE|QUALITY_ENGINEERING",
+        "version": "string",
+        "description": "string",
+        "certificationLevel": "BRONZE|SILVER|GOLD|PLATINUM|NONE",
+        "status": "DRAFT|TESTING|CERTIFIED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "Certified assistants must have passed all required test suites"
+      ],
+      "hasState": [
+        "sro:AssistantDraft",
+        "sro:AssistantTesting",
+        "sro:AssistantCertified",
+        "sro:AssistantDeprecated"
+      ],
+      "initialState": "sro:AssistantDraft",
+      "terminalStates": [
+        "sro:AssistantCertified",
+        "sro:AssistantDeprecated"
+      ],
+      "relatesTo": [
+        "sro:TestSuite",
+        "sro:QualityMetric",
+        "sro:Requirement"
+      ]
+    },
+    {
+      "id": "sro:TestSuite",
+      "type": "Entity",
+      "name": "TestSuite",
+      "description": "Collection of test cases organized by testing objectives",
+      "identityKey": "testSuiteId: UUID",
+      "humanRef": "testSuiteName",
+      "attributes": {
+        "testSuiteId": "string",
+        "testSuiteName": "string",
+        "description": "string",
+        "testType": "FUNCTIONAL|PERFORMANCE|SECURITY|USABILITY|INTEGRATION",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "PENDING|IN_PROGRESS|PASSED|FAILED"
+      },
+      "invariant": [
+        "testSuiteName must be unique within assistant",
+        "Must contain at least one test case"
+      ],
+      "hasState": [
+        "sro:TestPending",
+        "sro:TestInProgress",
+        "sro:TestPassed",
+        "sro:TestFailed"
+      ],
+      "initialState": "sro:TestPending",
+      "terminalStates": [
+        "sro:TestPassed",
+        "sro:TestFailed"
+      ],
+      "relatesTo": [
+        "sro:ICAAssistant",
+        "sro:TestCase"
+      ]
+    },
+    {
+      "id": "sro:TestCase",
+      "type": "Entity",
+      "name": "TestCase",
+      "description": "Individual test scenario with specific validation criteria",
+      "identityKey": "testCaseId: UUID",
+      "humanRef": "testCaseCode",
+      "attributes": {
+        "testCaseId": "string",
+        "testCaseCode": "string",
+        "name": "string",
+        "description": "string",
+        "expectedResult": "string",
+        "actualResult": "string|null",
+        "status": "PENDING|PASSED|FAILED|SKIPPED"
+      },
+      "invariant": [
+        "testCaseCode must be unique",
+        "expectedResult must be defined"
+      ],
+      "hasState": [
+        "sro:TestPending",
+        "sro:TestInProgress",
+        "sro:TestPassed",
+        "sro:TestFailed"
+      ],
+      "initialState": "sro:TestPending",
+      "terminalStates": [
+        "sro:TestPassed",
+        "sro:TestFailed"
+      ],
+      "relatesTo": [
+        "sro:TestSuite",
+        "sro:Requirement"
+      ]
+    },
+    {
+      "id": "sro:QualityMetric",
+      "type": "Entity",
+      "name": "QualityMetric",
+      "description": "Measurable indicator of assistant quality",
+      "identityKey": "metricId: UUID",
+      "humanRef": "metricName",
+      "attributes": {
+        "metricId": "string",
+        "metricName": "string",
+        "metricType": "ACCURACY|LATENCY|RELIABILITY|COVERAGE",
+        "targetValue": "number",
+        "actualValue": "number|null",
+        "unit": "string"
+      },
+      "invariant": [
+        "metricName must be unique",
+        "Actual value must meet threshold for certification"
+      ],
+      "hasState": [
+        "sro:MetricPending",
+        "sro:MetricMeasured",
+        "sro:MetricPassed",
+        "sro:MetricFailed"
+      ],
+      "initialState": "sro:MetricPending",
+      "terminalStates": [
+        "sro:MetricPassed",
+        "sro:MetricFailed"
+      ],
+      "relatesTo": [
+        "sro:ICAAssistant",
+        "sro:TestCase"
+      ]
+    },
+    {
+      "id": "sro:Requirement",
+      "type": "Entity",
+      "name": "Requirement",
+      "description": "Functional or non-functional requirement for the assistant",
+      "identityKey": "requirementId: UUID",
+      "humanRef": "requirementCode",
+      "attributes": {
+        "requirementId": "string",
+        "requirementCode": "string",
+        "name": "string",
+        "description": "string",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "DRAFT|APPROVED|IMPLEMENTED|VERIFIED"
+      },
+      "invariant": [
+        "requirementCode must be unique",
+        "Critical requirements must be verified before certification"
+      ],
+      "hasState": [
+        "sro:RequirementDraft",
+        "sro:RequirementApproved",
+        "sro:RequirementImplemented",
+        "sro:RequirementVerified"
+      ],
+      "initialState": "sro:RequirementDraft",
+      "terminalStates": [
+        "sro:RequirementVerified"
+      ],
+      "relatesTo": [
+        "sro:ICAAssistant",
+        "sro:TestCase"
+      ]
+    },
+    {
+      "id": "sro:HasTestSuite",
+      "type": "Operation",
+      "name": "HasTestSuite",
+      "description": "Associates an ICA Assistant with its test suite",
+      "from": "sro:ICAAssistant",
+      "to": "sro:TestSuite",
+      "precondition": [
+        "Assistant must exist",
+        "Test suite must be defined"
+      ],
+      "postcondition": [
+        "Assistant is associated with test suite"
+      ]
+    },
+    {
+      "id": "sro:ContainsTestCase",
+      "type": "Operation",
+      "name": "ContainsTestCase",
+      "description": "Links a test suite to its constituent test cases",
+      "from": "sro:TestSuite",
+      "to": "sro:TestCase",
+      "precondition": [
+        "Test suite must exist",
+        "Test case must be defined"
+      ],
+      "postcondition": [
+        "Test case is part of test suite"
+      ]
+    },
+    {
+      "id": "sro:ValidatesRequirement",
+      "type": "Operation",
+      "name": "ValidatesRequirement",
+      "description": "Links test case to requirement it validates",
+      "from": "sro:TestCase",
+      "to": "sro:Requirement",
+      "precondition": [
+        "Test case must exist",
+        "Requirement must be approved"
+      ],
+      "postcondition": [
+        "Test case validates requirement",
+        "Requirement traceability is established"
+      ]
+    },
+    {
+      "id": "sro:ProducesMetric",
+      "type": "Operation",
+      "name": "ProducesMetric",
+      "description": "Associates test execution with quality metrics",
+      "from": "sro:TestCase",
+      "to": "sro:QualityMetric",
+      "precondition": [
+        "Test case must be executed"
+      ],
+      "postcondition": [
+        "Metric value is calculated from test results"
+      ]
+    },
+    {
+      "id": "sro:DependsOn",
+      "type": "Operation",
+      "name": "DependsOn",
+      "description": "Defines dependency between test cases",
+      "from": "sro:TestCase",
+      "to": "sro:TestCase",
+      "precondition": [
+        "Both test cases must exist",
+        "No circular dependencies allowed"
+      ],
+      "postcondition": [
+        "Dependent test case cannot execute before prerequisite"
+      ]
+    },
+    {
+      "id": "sro:AssistantDraft",
+      "type": "State",
+      "name": "AssistantDraft",
+      "description": "Assistant is being drafted"
+    },
+    {
+      "id": "sro:AssistantTesting",
+      "type": "State",
+      "name": "AssistantTesting",
+      "description": "Assistant is being tested"
+    },
+    {
+      "id": "sro:AssistantCertified",
+      "type": "State",
+      "name": "AssistantCertified",
+      "description": "Assistant has been certified"
+    },
+    {
+      "id": "sro:AssistantDeprecated",
+      "type": "State",
+      "name": "AssistantDeprecated",
+      "description": "Assistant is deprecated"
+    },
+    {
+      "id": "sro:TestPending",
+      "type": "State",
+      "name": "TestPending",
+      "description": "Test is pending execution"
+    },
+    {
+      "id": "sro:TestInProgress",
+      "type": "State",
+      "name": "TestInProgress",
+      "description": "Test is currently executing"
+    },
+    {
+      "id": "sro:TestPassed",
+      "type": "State",
+      "name": "TestPassed",
+      "description": "Test passed successfully"
+    },
+    {
+      "id": "sro:TestFailed",
+      "type": "State",
+      "name": "TestFailed",
+      "description": "Test failed"
+    },
+    {
+      "id": "sro:MetricPending",
+      "type": "State",
+      "name": "MetricPending",
+      "description": "Metric measurement is pending"
+    },
+    {
+      "id": "sro:MetricMeasured",
+      "type": "State",
+      "name": "MetricMeasured",
+      "description": "Metric has been measured"
+    },
+    {
+      "id": "sro:MetricPassed",
+      "type": "State",
+      "name": "MetricPassed",
+      "description": "Metric meets threshold"
+    },
+    {
+      "id": "sro:MetricFailed",
+      "type": "State",
+      "name": "MetricFailed",
+      "description": "Metric does not meet threshold"
+    },
+    {
+      "id": "sro:RequirementDraft",
+      "type": "State",
+      "name": "RequirementDraft",
+      "description": "Requirement is being drafted"
+    },
+    {
+      "id": "sro:RequirementApproved",
+      "type": "State",
+      "name": "RequirementApproved",
+      "description": "Requirement has been approved"
+    },
+    {
+      "id": "sro:RequirementImplemented",
+      "type": "State",
+      "name": "RequirementImplemented",
+      "description": "Requirement has been implemented"
+    },
+    {
+      "id": "sro:RequirementVerified",
+      "type": "State",
+      "name": "RequirementVerified",
+      "description": "Requirement has been verified"
+    }
+  ]
+}

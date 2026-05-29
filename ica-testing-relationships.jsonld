@@ -1,0 +1,425 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "ica": "https://ontology.ica-testing.org/",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "from": {
+      "@id": "sro:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "sro:to",
+      "@type": "@id"
+    },
+    "precondition": "sro:precondition",
+    "postcondition": "sro:postcondition",
+    "Operation": "sro:Operation"
+  },
+  "@graph": [
+    {
+      "id": "ica:HasTestSuite",
+      "type": "Operation",
+      "name": "HasTestSuite",
+      "description": "Links an ICA Assistant to its test suite",
+      "from": "ica:ICAAssistant",
+      "to": "ica:TestSuite",
+      "precondition": [
+        "ICA Assistant must exist",
+        "Test Suite must be defined"
+      ],
+      "postcondition": [
+        "Assistant is associated with Test Suite",
+        "Test Suite validates the Assistant"
+      ]
+    },
+    {
+      "id": "ica:ContainsTestCase",
+      "type": "Operation",
+      "name": "ContainsTestCase",
+      "description": "Links a Test Suite to its test cases",
+      "from": "ica:TestSuite",
+      "to": "ica:TestCase",
+      "precondition": [
+        "Test Suite must exist",
+        "Test Case must be defined"
+      ],
+      "postcondition": [
+        "Test Case is part of Test Suite",
+        "Test Suite coverage includes this Test Case"
+      ]
+    },
+    {
+      "id": "ica:DependsOn",
+      "type": "Operation",
+      "name": "DependsOn",
+      "description": "Defines dependency between test cases",
+      "from": "ica:TestCase",
+      "to": "ica:TestCase",
+      "precondition": [
+        "Both test cases must exist",
+        "No circular dependencies allowed"
+      ],
+      "postcondition": [
+        "Dependent test cannot execute before prerequisite",
+        "Dependency relationship is recorded"
+      ]
+    },
+    {
+      "id": "ica:BlockedBy",
+      "type": "Operation",
+      "name": "BlockedBy",
+      "description": "Indicates a test case is blocked by another",
+      "from": "ica:TestCase",
+      "to": "ica:TestCase",
+      "precondition": [
+        "Both test cases must exist",
+        "Blocking test must have failed or be blocked"
+      ],
+      "postcondition": [
+        "Blocked test cannot execute",
+        "Block relationship is recorded"
+      ]
+    },
+    {
+      "id": "ica:Blocks",
+      "type": "Operation",
+      "name": "Blocks",
+      "description": "Indicates a test case blocks another",
+      "from": "ica:TestCase",
+      "to": "ica:TestCase",
+      "precondition": [
+        "Both test cases must exist",
+        "Blocking test must have failed"
+      ],
+      "postcondition": [
+        "Blocked test cannot execute until blocker is resolved",
+        "Block relationship is recorded"
+      ]
+    },
+    {
+      "id": "ica:RelatedTo",
+      "type": "Operation",
+      "name": "RelatedTo",
+      "description": "Links related but not dependent test cases",
+      "from": "ica:TestCase",
+      "to": "ica:TestCase",
+      "precondition": [
+        "Both test cases must exist"
+      ],
+      "postcondition": [
+        "Relationship is documented",
+        "Tests can be grouped for analysis"
+      ]
+    },
+    {
+      "id": "ica:ConflictsWith",
+      "type": "Operation",
+      "name": "ConflictsWith",
+      "description": "Identifies conflicting test cases that cannot run simultaneously",
+      "from": "ica:TestCase",
+      "to": "ica:TestCase",
+      "precondition": [
+        "Both test cases must exist",
+        "Conflict must be documented"
+      ],
+      "postcondition": [
+        "Tests cannot execute simultaneously",
+        "Conflict is recorded for scheduling"
+      ]
+    },
+    {
+      "id": "ica:TracesTo",
+      "type": "Operation",
+      "name": "TracesTo",
+      "description": "Links a test case to the requirement it validates",
+      "from": "ica:TestCase",
+      "to": "ica:Requirement",
+      "precondition": [
+        "Test Case must exist",
+        "Requirement must exist"
+      ],
+      "postcondition": [
+        "Traceability is established",
+        "Requirement coverage is tracked"
+      ]
+    },
+    {
+      "id": "ica:HasValidation",
+      "type": "Operation",
+      "name": "HasValidation",
+      "description": "Links a test case to its validation rules",
+      "from": "ica:TestCase",
+      "to": "ica:Validation",
+      "precondition": [
+        "Test Case must exist",
+        "Validation must be defined"
+      ],
+      "postcondition": [
+        "Validation is applied to test",
+        "Test results are validated"
+      ]
+    },
+    {
+      "id": "ica:ProducesMetric",
+      "type": "Operation",
+      "name": "ProducesMetric",
+      "description": "Links a test case to the metrics it produces",
+      "from": "ica:TestCase",
+      "to": "ica:QualityMetric",
+      "precondition": [
+        "Test Case must be executed",
+        "Metric must be defined"
+      ],
+      "postcondition": [
+        "Metric is collected from test execution",
+        "Metric contributes to quality assessment"
+      ]
+    },
+    {
+      "id": "ica:MeasuresCompliance",
+      "type": "Operation",
+      "name": "MeasuresCompliance",
+      "description": "Links an assistant to its compliance metrics",
+      "from": "ica:ICAAssistant",
+      "to": "ica:ComplianceMetric",
+      "precondition": [
+        "Assistant must be deployed",
+        "Compliance standard must be specified"
+      ],
+      "postcondition": [
+        "Compliance is measured",
+        "Compliance status is tracked"
+      ]
+    },
+    {
+      "id": "ica:MeasuresSatisfaction",
+      "type": "Operation",
+      "name": "MeasuresSatisfaction",
+      "description": "Links an assistant to its satisfaction metrics",
+      "from": "ica:ICAAssistant",
+      "to": "ica:SatisfactionMetric",
+      "precondition": [
+        "Assistant must be deployed",
+        "Users must interact with assistant"
+      ],
+      "postcondition": [
+        "User satisfaction is measured",
+        "Satisfaction trends are tracked"
+      ]
+    },
+    {
+      "id": "ica:MonitorsIntegration",
+      "type": "Operation",
+      "name": "MonitorsIntegration",
+      "description": "Links an assistant to its integration health metrics",
+      "from": "ica:ICAAssistant",
+      "to": "ica:IntegrationHealthMetric",
+      "precondition": [
+        "Assistant must have integrations",
+        "Integration must be active"
+      ],
+      "postcondition": [
+        "Integration health is monitored",
+        "Integration issues are detected"
+      ]
+    },
+    {
+      "id": "ica:TracksCoverage",
+      "type": "Operation",
+      "name": "TracksCoverage",
+      "description": "Links a test suite to its coverage metrics",
+      "from": "ica:TestSuite",
+      "to": "ica:CoverageMetricExtended",
+      "precondition": [
+        "Test Suite must exist",
+        "Tests must be executed"
+      ],
+      "postcondition": [
+        "Coverage is calculated",
+        "Coverage gaps are identified"
+      ]
+    },
+    {
+      "id": "ica:MeasuresPerformance",
+      "type": "Operation",
+      "name": "MeasuresPerformance",
+      "description": "Links performance tests to performance metrics",
+      "from": "ica:PerformanceTest",
+      "to": "ica:PerformanceMetricExtended",
+      "precondition": [
+        "Performance test must be executed",
+        "Load conditions must be defined"
+      ],
+      "postcondition": [
+        "Performance is measured",
+        "Performance bottlenecks are identified"
+      ]
+    },
+    {
+      "id": "ica:ValidatesLocalization",
+      "type": "Operation",
+      "name": "ValidatesLocalization",
+      "description": "Links localization tests to assistants",
+      "from": "ica:LocalizationTest",
+      "to": "ica:ICAAssistant",
+      "precondition": [
+        "Assistant must support multiple locales",
+        "Target locale must be specified"
+      ],
+      "postcondition": [
+        "Localization is validated",
+        "Cultural appropriateness is confirmed"
+      ]
+    },
+    {
+      "id": "ica:ValidatesAccessibility",
+      "type": "Operation",
+      "name": "ValidatesAccessibility",
+      "description": "Links accessibility tests to assistants",
+      "from": "ica:AccessibilityTest",
+      "to": "ica:ICAAssistant",
+      "precondition": [
+        "Assistant must be deployed",
+        "Accessibility standard must be specified"
+      ],
+      "postcondition": [
+        "Accessibility is validated",
+        "WCAG compliance is confirmed"
+      ]
+    },
+    {
+      "id": "ica:ValidatesCulturalContext",
+      "type": "Operation",
+      "name": "ValidatesCulturalContext",
+      "description": "Links cultural context tests to assistants",
+      "from": "ica:CulturalContextTest",
+      "to": "ica:ICAAssistant",
+      "precondition": [
+        "Assistant must support cultural contexts",
+        "Cultural norms must be defined"
+      ],
+      "postcondition": [
+        "Cultural appropriateness is validated",
+        "Formality levels are confirmed"
+      ]
+    },
+    {
+      "id": "ica:ValidatesAcceptance",
+      "type": "Operation",
+      "name": "ValidatesAcceptance",
+      "description": "Links acceptance tests to requirements",
+      "from": "ica:AcceptanceTest",
+      "to": "ica:Requirement",
+      "precondition": [
+        "Requirement must be implemented",
+        "Acceptance criteria must be defined",
+        "Stakeholder must be identified"
+      ],
+      "postcondition": [
+        "Acceptance criteria are validated",
+        "Stakeholder approval is recorded"
+      ]
+    },
+    {
+      "id": "ica:DetectsRegression",
+      "type": "Operation",
+      "name": "DetectsRegression",
+      "description": "Links regression tests to baseline versions",
+      "from": "ica:RegressionTest",
+      "to": "ica:ICAAssistant",
+      "precondition": [
+        "Baseline version must exist",
+        "Changes must be documented"
+      ],
+      "postcondition": [
+        "Regression is detected or confirmed absent",
+        "Quality is maintained"
+      ]
+    },
+    {
+      "id": "ica:MeetsCertificationCriteria",
+      "type": "Operation",
+      "name": "MeetsCertificationCriteria",
+      "description": "Links an assistant to certification criteria",
+      "from": "ica:ICAAssistant",
+      "to": "ica:CertificationCriteria",
+      "precondition": [
+        "Assistant must be tested",
+        "All required metrics must be collected",
+        "Certification level must be specified"
+      ],
+      "postcondition": [
+        "Certification status is determined",
+        "Certification level is assigned or denied"
+      ]
+    },
+    {
+      "id": "ica:RequiresMetric",
+      "type": "Operation",
+      "name": "RequiresMetric",
+      "description": "Links certification criteria to required metrics",
+      "from": "ica:CertificationCriteria",
+      "to": "ica:QualityMetric",
+      "precondition": [
+        "Certification criteria must be defined",
+        "Metric must be measurable"
+      ],
+      "postcondition": [
+        "Metric is required for certification",
+        "Threshold is established"
+      ]
+    },
+    {
+      "id": "ica:SupportsAssistantType",
+      "type": "Operation",
+      "name": "SupportsAssistantType",
+      "description": "Links test types to assistant types they support",
+      "from": "ica:TestCase",
+      "to": "ica:ICAAssistant",
+      "precondition": [
+        "Test type must be appropriate for assistant type",
+        "Test must be configured for assistant"
+      ],
+      "postcondition": [
+        "Test validates assistant functionality",
+        "Test results contribute to assistant quality"
+      ]
+    },
+    {
+      "id": "ica:IntegratesWith",
+      "type": "Operation",
+      "name": "IntegratesWith",
+      "description": "Links platform assistants to external systems",
+      "from": "ica:ICAAssistant",
+      "to": "ica:ExternalSystem",
+      "precondition": [
+        "Assistant must support integrations",
+        "External system must be accessible"
+      ],
+      "postcondition": [
+        "Integration is established",
+        "Integration health is monitored"
+      ]
+    },
+    {
+      "id": "ica:ContributesToCoverage",
+      "type": "Operation",
+      "name": "ContributesToCoverage",
+      "description": "Links test cases to coverage contribution",
+      "from": "ica:TestCase",
+      "to": "ica:CoverageMetricExtended",
+      "precondition": [
+        "Test case must be executed",
+        "Coverage dimensions must be defined"
+      ],
+      "postcondition": [
+        "Coverage contribution is calculated",
+        "Overall coverage is updated"
+      ]
+    }
+  ]
+}

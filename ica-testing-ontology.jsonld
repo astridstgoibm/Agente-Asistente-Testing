@@ -1,0 +1,1068 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ica": "https://ontology.ica-testing.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#"
+  },
+  "@graph": [
+    {
+      "@id": "ica:ICAAssistant",
+      "@type": "rdfs:Class",
+      "rdfs:label": "ICA Assistant",
+      "rdfs:comment": "Intelligent Conversational Agent - An AI-powered assistant capable of natural language interaction",
+      "rdfs:subClassOf": "SoftwareApplication",
+      "ica:properties": [
+        {
+          "@id": "ica:assistantId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Assistant ID",
+          "rdfs:domain": "ica:ICAAssistant",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:version",
+          "@type": "rdf:Property",
+          "rdfs:label": "Version",
+          "rdfs:domain": "ica:ICAAssistant",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:capabilities",
+          "@type": "rdf:Property",
+          "rdfs:label": "Capabilities",
+          "rdfs:domain": "ica:ICAAssistant",
+          "rdfs:range": "ica:Capability"
+        },
+        {
+          "@id": "ica:requirements",
+          "@type": "rdf:Property",
+          "rdfs:label": "Requirements",
+          "rdfs:domain": "ica:ICAAssistant",
+          "rdfs:range": "ica:Requirement"
+        }
+      ]
+    },
+    {
+      "@id": "ica:TestSuite",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Test Suite",
+      "rdfs:comment": "A collection of test cases for validating ICA assistant functionality",
+      "ica:properties": [
+        {
+          "@id": "ica:suiteId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Suite ID",
+          "rdfs:domain": "ica:TestSuite",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:suiteName",
+          "@type": "rdf:Property",
+          "rdfs:label": "Suite Name",
+          "rdfs:domain": "ica:TestSuite",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:testCases",
+          "@type": "rdf:Property",
+          "rdfs:label": "Test Cases",
+          "rdfs:domain": "ica:TestSuite",
+          "rdfs:range": "ica:TestCase"
+        },
+        {
+          "@id": "ica:targetAssistant",
+          "@type": "rdf:Property",
+          "rdfs:label": "Target Assistant",
+          "rdfs:domain": "ica:TestSuite",
+          "rdfs:range": "ica:ICAAssistant"
+        },
+        {
+          "@id": "ica:coverageMetrics",
+          "@type": "rdf:Property",
+          "rdfs:label": "Coverage Metrics",
+          "rdfs:domain": "ica:TestSuite",
+          "rdfs:range": "ica:CoverageMetric"
+        }
+      ]
+    },
+    {
+      "@id": "ica:TestCase",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Test Case",
+      "rdfs:comment": "An individual test case for validating specific aspects of an ICA assistant",
+      "ica:properties": [
+        {
+          "@id": "ica:testCaseId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Test Case ID",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:testName",
+          "@type": "rdf:Property",
+          "rdfs:label": "Test Name",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:description",
+          "@type": "rdf:Property",
+          "rdfs:label": "Description",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:testType",
+          "@type": "rdf:Property",
+          "rdfs:label": "Test Type",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:TestType"
+        },
+        {
+          "@id": "ica:priority",
+          "@type": "rdf:Property",
+          "rdfs:label": "Priority",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Critical, High, Medium, Low"
+        },
+        {
+          "@id": "ica:preconditions",
+          "@type": "rdf:Property",
+          "rdfs:label": "Preconditions",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:testSteps",
+          "@type": "rdf:Property",
+          "rdfs:label": "Test Steps",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:TestStep"
+        },
+        {
+          "@id": "ica:expectedResult",
+          "@type": "rdf:Property",
+          "rdfs:label": "Expected Result",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:actualResult",
+          "@type": "rdf:Property",
+          "rdfs:label": "Actual Result",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:status",
+          "@type": "rdf:Property",
+          "rdfs:label": "Status",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Passed, Failed, Blocked, Skipped, In Progress"
+        },
+        {
+          "@id": "ica:dependsOn",
+          "@type": "rdf:Property",
+          "rdfs:label": "Depends On",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:TestCase",
+          "rdfs:comment": "Test cases that must be executed before this test"
+        },
+        {
+          "@id": "ica:conflictsWith",
+          "@type": "rdf:Property",
+          "rdfs:label": "Conflicts With",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:TestCase",
+          "rdfs:comment": "Test cases that cannot be executed simultaneously"
+        },
+        {
+          "@id": "ica:tracesTo",
+          "@type": "rdf:Property",
+          "rdfs:label": "Traces To",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:Requirement",
+          "rdfs:comment": "Requirements that this test case validates"
+        },
+        {
+          "@id": "ica:validations",
+          "@type": "rdf:Property",
+          "rdfs:label": "Validations",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:Validation"
+        },
+        {
+          "@id": "ica:metrics",
+          "@type": "rdf:Property",
+          "rdfs:label": "Metrics",
+          "rdfs:domain": "ica:TestCase",
+          "rdfs:range": "ica:QualityMetric"
+        }
+      ]
+    },
+    {
+      "@id": "ica:TestType",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Test Type",
+      "rdfs:comment": "Classification of test cases by their purpose and scope"
+    },
+    {
+      "@id": "ica:FunctionalTest",
+      "@type": "ica:TestType",
+      "rdfs:label": "Functional Test",
+      "rdfs:comment": "Tests that validate the functional requirements and behavior of the ICA assistant",
+      "ica:properties": [
+        {
+          "@id": "ica:featureUnderTest",
+          "@type": "rdf:Property",
+          "rdfs:label": "Feature Under Test",
+          "rdfs:domain": "ica:FunctionalTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:inputData",
+          "@type": "rdf:Property",
+          "rdfs:label": "Input Data",
+          "rdfs:domain": "ica:FunctionalTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:expectedBehavior",
+          "@type": "rdf:Property",
+          "rdfs:label": "Expected Behavior",
+          "rdfs:domain": "ica:FunctionalTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:conversationFlow",
+          "@type": "rdf:Property",
+          "rdfs:label": "Conversation Flow",
+          "rdfs:domain": "ica:FunctionalTest",
+          "rdfs:range": "ica:ConversationFlow"
+        }
+      ]
+    },
+    {
+      "@id": "ica:PerformanceTest",
+      "@type": "ica:TestType",
+      "rdfs:label": "Performance Test",
+      "rdfs:comment": "Tests that measure the performance characteristics of the ICA assistant",
+      "ica:properties": [
+        {
+          "@id": "ica:loadLevel",
+          "@type": "rdf:Property",
+          "rdfs:label": "Load Level",
+          "rdfs:domain": "ica:PerformanceTest",
+          "rdfs:range": "xsd:integer"
+        },
+        {
+          "@id": "ica:responseTimeThreshold",
+          "@type": "rdf:Property",
+          "rdfs:label": "Response Time Threshold",
+          "rdfs:domain": "ica:PerformanceTest",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Measured in milliseconds"
+        },
+        {
+          "@id": "ica:throughputTarget",
+          "@type": "rdf:Property",
+          "rdfs:label": "Throughput Target",
+          "rdfs:domain": "ica:PerformanceTest",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Requests per second"
+        },
+        {
+          "@id": "ica:concurrentUsers",
+          "@type": "rdf:Property",
+          "rdfs:label": "Concurrent Users",
+          "rdfs:domain": "ica:PerformanceTest",
+          "rdfs:range": "xsd:integer"
+        },
+        {
+          "@id": "ica:resourceUtilization",
+          "@type": "rdf:Property",
+          "rdfs:label": "Resource Utilization",
+          "rdfs:domain": "ica:PerformanceTest",
+          "rdfs:range": "ica:ResourceMetric"
+        }
+      ]
+    },
+    {
+      "@id": "ica:SecurityTest",
+      "@type": "ica:TestType",
+      "rdfs:label": "Security Test",
+      "rdfs:comment": "Tests that validate security controls and identify vulnerabilities",
+      "ica:properties": [
+        {
+          "@id": "ica:securityControl",
+          "@type": "rdf:Property",
+          "rdfs:label": "Security Control",
+          "rdfs:domain": "ica:SecurityTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:threatModel",
+          "@type": "rdf:Property",
+          "rdfs:label": "Threat Model",
+          "rdfs:domain": "ica:SecurityTest",
+          "rdfs:range": "ica:ThreatModel"
+        },
+        {
+          "@id": "ica:vulnerabilityType",
+          "@type": "rdf:Property",
+          "rdfs:label": "Vulnerability Type",
+          "rdfs:domain": "ica:SecurityTest",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Examples: Injection, Authentication, Authorization, Data Exposure"
+        },
+        {
+          "@id": "ica:attackVector",
+          "@type": "rdf:Property",
+          "rdfs:label": "Attack Vector",
+          "rdfs:domain": "ica:SecurityTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:complianceStandard",
+          "@type": "rdf:Property",
+          "rdfs:label": "Compliance Standard",
+          "rdfs:domain": "ica:SecurityTest",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Examples: OWASP, GDPR, HIPAA, SOC2"
+        }
+      ]
+    },
+    {
+      "@id": "ica:UsabilityTest",
+      "@type": "ica:TestType",
+      "rdfs:label": "Usability Test",
+      "rdfs:comment": "Tests that evaluate the user experience and interaction quality",
+      "ica:properties": [
+        {
+          "@id": "ica:userScenario",
+          "@type": "rdf:Property",
+          "rdfs:label": "User Scenario",
+          "rdfs:domain": "ica:UsabilityTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:userPersona",
+          "@type": "rdf:Property",
+          "rdfs:label": "User Persona",
+          "rdfs:domain": "ica:UsabilityTest",
+          "rdfs:range": "ica:UserPersona"
+        },
+        {
+          "@id": "ica:interactionQuality",
+          "@type": "rdf:Property",
+          "rdfs:label": "Interaction Quality",
+          "rdfs:domain": "ica:UsabilityTest",
+          "rdfs:range": "ica:InteractionMetric"
+        },
+        {
+          "@id": "ica:satisfactionScore",
+          "@type": "rdf:Property",
+          "rdfs:label": "Satisfaction Score",
+          "rdfs:domain": "ica:UsabilityTest",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Scale: 0-10"
+        },
+        {
+          "@id": "ica:taskCompletionRate",
+          "@type": "rdf:Property",
+          "rdfs:label": "Task Completion Rate",
+          "rdfs:domain": "ica:UsabilityTest",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage: 0-100"
+        },
+        {
+          "@id": "ica:conversationNaturalness",
+          "@type": "rdf:Property",
+          "rdfs:label": "Conversation Naturalness",
+          "rdfs:domain": "ica:UsabilityTest",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Scale: 0-10"
+        }
+      ]
+    },
+    {
+      "@id": "ica:IntegrationTest",
+      "@type": "ica:TestType",
+      "rdfs:label": "Integration Test",
+      "rdfs:comment": "Tests that validate the integration between ICA assistant and external systems",
+      "ica:properties": [
+        {
+          "@id": "ica:integratedSystem",
+          "@type": "rdf:Property",
+          "rdfs:label": "Integrated System",
+          "rdfs:domain": "ica:IntegrationTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:integrationPoint",
+          "@type": "rdf:Property",
+          "rdfs:label": "Integration Point",
+          "rdfs:domain": "ica:IntegrationTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:dataFlow",
+          "@type": "rdf:Property",
+          "rdfs:label": "Data Flow",
+          "rdfs:domain": "ica:IntegrationTest",
+          "rdfs:range": "ica:DataFlow"
+        },
+        {
+          "@id": "ica:apiContract",
+          "@type": "rdf:Property",
+          "rdfs:label": "API Contract",
+          "rdfs:domain": "ica:IntegrationTest",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:errorHandling",
+          "@type": "rdf:Property",
+          "rdfs:label": "Error Handling",
+          "rdfs:domain": "ica:IntegrationTest",
+          "rdfs:range": "ica:ErrorHandlingStrategy"
+        }
+      ]
+    },
+    {
+      "@id": "ica:Validation",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Validation",
+      "rdfs:comment": "A validation rule or check applied during testing",
+      "ica:properties": [
+        {
+          "@id": "ica:validationId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Validation ID",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:validationType",
+          "@type": "rdf:Property",
+          "rdfs:label": "Validation Type",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Examples: Response Accuracy, Intent Recognition, Entity Extraction, Context Preservation"
+        },
+        {
+          "@id": "ica:validationRule",
+          "@type": "rdf:Property",
+          "rdfs:label": "Validation Rule",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:validationResult",
+          "@type": "rdf:Property",
+          "rdfs:label": "Validation Result",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "xsd:boolean"
+        },
+        {
+          "@id": "ica:validationMessage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Validation Message",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:severity",
+          "@type": "rdf:Property",
+          "rdfs:label": "Severity",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Critical, Major, Minor, Informational"
+        },
+        {
+          "@id": "ica:conflictsWithValidation",
+          "@type": "rdf:Property",
+          "rdfs:label": "Conflicts With Validation",
+          "rdfs:domain": "ica:Validation",
+          "rdfs:range": "ica:Validation",
+          "rdfs:comment": "Validations that may produce contradictory results"
+        }
+      ]
+    },
+    {
+      "@id": "ica:QualityMetric",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Quality Metric",
+      "rdfs:comment": "Quantitative measures of ICA assistant quality",
+      "ica:properties": [
+        {
+          "@id": "ica:metricId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Metric ID",
+          "rdfs:domain": "ica:QualityMetric",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:metricName",
+          "@type": "rdf:Property",
+          "rdfs:label": "Metric Name",
+          "rdfs:domain": "ica:QualityMetric",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:metricValue",
+          "@type": "rdf:Property",
+          "rdfs:label": "Metric Value",
+          "rdfs:domain": "ica:QualityMetric",
+          "rdfs:range": "xsd:decimal"
+        },
+        {
+          "@id": "ica:metricUnit",
+          "@type": "rdf:Property",
+          "rdfs:label": "Metric Unit",
+          "rdfs:domain": "ica:QualityMetric",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:threshold",
+          "@type": "rdf:Property",
+          "rdfs:label": "Threshold",
+          "rdfs:domain": "ica:QualityMetric",
+          "rdfs:range": "xsd:decimal"
+        },
+        {
+          "@id": "ica:meetsThreshold",
+          "@type": "rdf:Property",
+          "rdfs:label": "Meets Threshold",
+          "rdfs:domain": "ica:QualityMetric",
+          "rdfs:range": "xsd:boolean"
+        }
+      ]
+    },
+    {
+      "@id": "ica:AccuracyMetric",
+      "@type": "ica:QualityMetric",
+      "rdfs:label": "Accuracy Metric",
+      "rdfs:comment": "Measures the correctness of assistant responses",
+      "ica:properties": [
+        {
+          "@id": "ica:precision",
+          "@type": "rdf:Property",
+          "rdfs:label": "Precision",
+          "rdfs:domain": "ica:AccuracyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "True Positives / (True Positives + False Positives)"
+        },
+        {
+          "@id": "ica:recall",
+          "@type": "rdf:Property",
+          "rdfs:label": "Recall",
+          "rdfs:domain": "ica:AccuracyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "True Positives / (True Positives + False Negatives)"
+        },
+        {
+          "@id": "ica:f1Score",
+          "@type": "rdf:Property",
+          "rdfs:label": "F1 Score",
+          "rdfs:domain": "ica:AccuracyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Harmonic mean of precision and recall"
+        },
+        {
+          "@id": "ica:intentAccuracy",
+          "@type": "rdf:Property",
+          "rdfs:label": "Intent Accuracy",
+          "rdfs:domain": "ica:AccuracyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage of correctly identified user intents"
+        },
+        {
+          "@id": "ica:entityExtractionAccuracy",
+          "@type": "rdf:Property",
+          "rdfs:label": "Entity Extraction Accuracy",
+          "rdfs:domain": "ica:AccuracyMetric",
+          "rdfs:range": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "ica:LatencyMetric",
+      "@type": "ica:QualityMetric",
+      "rdfs:label": "Latency Metric",
+      "rdfs:comment": "Measures response time and processing delays",
+      "ica:properties": [
+        {
+          "@id": "ica:averageLatency",
+          "@type": "rdf:Property",
+          "rdfs:label": "Average Latency",
+          "rdfs:domain": "ica:LatencyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Milliseconds"
+        },
+        {
+          "@id": "ica:p50Latency",
+          "@type": "rdf:Property",
+          "rdfs:label": "P50 Latency",
+          "rdfs:domain": "ica:LatencyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "50th percentile latency in milliseconds"
+        },
+        {
+          "@id": "ica:p95Latency",
+          "@type": "rdf:Property",
+          "rdfs:label": "P95 Latency",
+          "rdfs:domain": "ica:LatencyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "95th percentile latency in milliseconds"
+        },
+        {
+          "@id": "ica:p99Latency",
+          "@type": "rdf:Property",
+          "rdfs:label": "P99 Latency",
+          "rdfs:domain": "ica:LatencyMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "99th percentile latency in milliseconds"
+        }
+      ]
+    },
+    {
+      "@id": "ica:ReliabilityMetric",
+      "@type": "ica:QualityMetric",
+      "rdfs:label": "Reliability Metric",
+      "rdfs:comment": "Measures system stability and error rates",
+      "ica:properties": [
+        {
+          "@id": "ica:uptime",
+          "@type": "rdf:Property",
+          "rdfs:label": "Uptime",
+          "rdfs:domain": "ica:ReliabilityMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage: 0-100"
+        },
+        {
+          "@id": "ica:errorRate",
+          "@type": "rdf:Property",
+          "rdfs:label": "Error Rate",
+          "rdfs:domain": "ica:ReliabilityMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Errors per 1000 requests"
+        },
+        {
+          "@id": "ica:meanTimeBetweenFailures",
+          "@type": "rdf:Property",
+          "rdfs:label": "Mean Time Between Failures",
+          "rdfs:domain": "ica:ReliabilityMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Hours"
+        },
+        {
+          "@id": "ica:meanTimeToRecovery",
+          "@type": "rdf:Property",
+          "rdfs:label": "Mean Time To Recovery",
+          "rdfs:domain": "ica:ReliabilityMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Minutes"
+        }
+      ]
+    },
+    {
+      "@id": "ica:CoverageMetric",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Coverage Metric",
+      "rdfs:comment": "Measures test coverage across different dimensions",
+      "ica:properties": [
+        {
+          "@id": "ica:requirementCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Requirement Coverage",
+          "rdfs:domain": "ica:CoverageMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage of requirements covered by tests"
+        },
+        {
+          "@id": "ica:featureCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Feature Coverage",
+          "rdfs:domain": "ica:CoverageMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage of features tested"
+        },
+        {
+          "@id": "ica:intentCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Intent Coverage",
+          "rdfs:domain": "ica:CoverageMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage of intents covered by test cases"
+        },
+        {
+          "@id": "ica:conversationPathCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Conversation Path Coverage",
+          "rdfs:domain": "ica:CoverageMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage of conversation paths tested"
+        },
+        {
+          "@id": "ica:edgeCaseCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Edge Case Coverage",
+          "rdfs:domain": "ica:CoverageMetric",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage of edge cases covered"
+        }
+      ]
+    },
+    {
+      "@id": "ica:CertificationCriteria",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Certification Criteria",
+      "rdfs:comment": "Criteria that must be met for ICA assistant certification",
+      "ica:properties": [
+        {
+          "@id": "ica:criteriaId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Criteria ID",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:criteriaName",
+          "@type": "rdf:Property",
+          "rdfs:label": "Criteria Name",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:criteriaDescription",
+          "@type": "rdf:Property",
+          "rdfs:label": "Criteria Description",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:certificationLevel",
+          "@type": "rdf:Property",
+          "rdfs:label": "Certification Level",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Basic, Standard, Advanced, Expert"
+        },
+        {
+          "@id": "ica:requiredMetrics",
+          "@type": "rdf:Property",
+          "rdfs:label": "Required Metrics",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "ica:QualityMetric"
+        },
+        {
+          "@id": "ica:requiredValidations",
+          "@type": "rdf:Property",
+          "rdfs:label": "Required Validations",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "ica:Validation"
+        },
+        {
+          "@id": "ica:minimumCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Minimum Coverage",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Percentage: 0-100"
+        },
+        {
+          "@id": "ica:isMandatory",
+          "@type": "rdf:Property",
+          "rdfs:label": "Is Mandatory",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:boolean"
+        },
+        {
+          "@id": "ica:isMet",
+          "@type": "rdf:Property",
+          "rdfs:label": "Is Met",
+          "rdfs:domain": "ica:CertificationCriteria",
+          "rdfs:range": "xsd:boolean"
+        }
+      ]
+    },
+    {
+      "@id": "ica:Requirement",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Requirement",
+      "rdfs:comment": "A functional or non-functional requirement for the ICA assistant",
+      "ica:properties": [
+        {
+          "@id": "ica:requirementId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Requirement ID",
+          "rdfs:domain": "ica:Requirement",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:requirementType",
+          "@type": "rdf:Property",
+          "rdfs:label": "Requirement Type",
+          "rdfs:domain": "ica:Requirement",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Functional, Non-Functional, Business, Technical"
+        },
+        {
+          "@id": "ica:requirementDescription",
+          "@type": "rdf:Property",
+          "rdfs:label": "Requirement Description",
+          "rdfs:domain": "ica:Requirement",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:requirementPriority",
+          "@type": "rdf:Property",
+          "rdfs:label": "Requirement Priority",
+          "rdfs:domain": "ica:Requirement",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Must Have, Should Have, Could Have, Won't Have"
+        },
+        {
+          "@id": "ica:acceptanceCriteria",
+          "@type": "rdf:Property",
+          "rdfs:label": "Acceptance Criteria",
+          "rdfs:domain": "ica:Requirement",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:coveredByTests",
+          "@type": "rdf:Property",
+          "rdfs:label": "Covered By Tests",
+          "rdfs:domain": "ica:Requirement",
+          "rdfs:range": "ica:TestCase",
+          "rdfs:comment": "Test cases that validate this requirement"
+        }
+      ]
+    },
+    {
+      "@id": "ica:TestExecution",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Test Execution",
+      "rdfs:comment": "A record of test execution with results and metrics",
+      "ica:properties": [
+        {
+          "@id": "ica:executionId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Execution ID",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:executionDate",
+          "@type": "rdf:Property",
+          "rdfs:label": "Execution Date",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "xsd:dateTime"
+        },
+        {
+          "@id": "ica:executedTestCase",
+          "@type": "rdf:Property",
+          "rdfs:label": "Executed Test Case",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "ica:TestCase"
+        },
+        {
+          "@id": "ica:executionStatus",
+          "@type": "rdf:Property",
+          "rdfs:label": "Execution Status",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Passed, Failed, Blocked, Skipped"
+        },
+        {
+          "@id": "ica:executionDuration",
+          "@type": "rdf:Property",
+          "rdfs:label": "Execution Duration",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "xsd:decimal",
+          "skos:note": "Seconds"
+        },
+        {
+          "@id": "ica:executedBy",
+          "@type": "rdf:Property",
+          "rdfs:label": "Executed By",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:executionEnvironment",
+          "@type": "rdf:Property",
+          "rdfs:label": "Execution Environment",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Examples: Development, Staging, Production"
+        },
+        {
+          "@id": "ica:defectsFound",
+          "@type": "rdf:Property",
+          "rdfs:label": "Defects Found",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "ica:Defect"
+        },
+        {
+          "@id": "ica:collectedMetrics",
+          "@type": "rdf:Property",
+          "rdfs:label": "Collected Metrics",
+          "rdfs:domain": "ica:TestExecution",
+          "rdfs:range": "ica:QualityMetric"
+        }
+      ]
+    },
+    {
+      "@id": "ica:Defect",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Defect",
+      "rdfs:comment": "A defect or issue found during testing",
+      "ica:properties": [
+        {
+          "@id": "ica:defectId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Defect ID",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:defectTitle",
+          "@type": "rdf:Property",
+          "rdfs:label": "Defect Title",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:defectDescription",
+          "@type": "rdf:Property",
+          "rdfs:label": "Defect Description",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:defectSeverity",
+          "@type": "rdf:Property",
+          "rdfs:label": "Defect Severity",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Critical, High, Medium, Low"
+        },
+        {
+          "@id": "ica:defectStatus",
+          "@type": "rdf:Property",
+          "rdfs:label": "Defect Status",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "xsd:string",
+          "skos:note": "Values: Open, In Progress, Resolved, Closed, Reopened"
+        },
+        {
+          "@id": "ica:foundInTest",
+          "@type": "rdf:Property",
+          "rdfs:label": "Found In Test",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "ica:TestCase"
+        },
+        {
+          "@id": "ica:affectsRequirement",
+          "@type": "rdf:Property",
+          "rdfs:label": "Affects Requirement",
+          "rdfs:domain": "ica:Defect",
+          "rdfs:range": "ica:Requirement"
+        }
+      ]
+    },
+    {
+      "@id": "ica:TestReport",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Test Report",
+      "rdfs:comment": "A comprehensive report of testing activities and results",
+      "ica:properties": [
+        {
+          "@id": "ica:reportId",
+          "@type": "rdf:Property",
+          "rdfs:label": "Report ID",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:string"
+        },
+        {
+          "@id": "ica:reportDate",
+          "@type": "rdf:Property",
+          "rdfs:label": "Report Date",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:dateTime"
+        },
+        {
+          "@id": "ica:testSuite",
+          "@type": "rdf:Property",
+          "rdfs:label": "Test Suite",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "ica:TestSuite"
+        },
+        {
+          "@id": "ica:totalTests",
+          "@type": "rdf:Property",
+          "rdfs:label": "Total Tests",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:integer"
+        },
+        {
+          "@id": "ica:passedTests",
+          "@type": "rdf:Property",
+          "rdfs:label": "Passed Tests",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:integer"
+        },
+        {
+          "@id": "ica:failedTests",
+          "@type": "rdf:Property",
+          "rdfs:label": "Failed Tests",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:integer"
+        },
+        {
+          "@id": "ica:blockedTests",
+          "@type": "rdf:Property",
+          "rdfs:label": "Blocked Tests",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:integer"
+        },
+        {
+          "@id": "ica:overallCoverage",
+          "@type": "rdf:Property",
+          "rdfs:label": "Overall Coverage",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "ica:CoverageMetric"
+        },
+        {
+          "@id": "ica:qualityMetrics",
+          "@type": "rdf:Property",
+          "rdfs:label": "Quality Metrics",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "ica:QualityMetric"
+        },
+        {
+          "@id": "ica:certificationStatus",
+          "@type": "rdf:Property",
+          "rdfs:label": "Certification Status",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "ica:CertificationCriteria"
+        },
+        {
+          "@id": "ica:recommendations",
+          "@type": "rdf:Property",
+          "rdfs:label": "Recommendations",
+          "rdfs:domain": "ica:TestReport",
+          "rdfs:range": "xsd:string"
+        }
+      ]
+    }
+  ]
+}

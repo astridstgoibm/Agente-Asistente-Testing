@@ -1,0 +1,569 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "ica": "https://ontology.ica-testing.org/",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "attributes": "sro:attributes",
+    "identityKey": "sro:identityKey",
+    "humanRef": "sro:humanRef",
+    "invariant": "sro:invariant",
+    "hasState": {
+      "@id": "sro:hasState",
+      "@type": "@id"
+    },
+    "initialState": {
+      "@id": "sro:initialState",
+      "@type": "@id"
+    },
+    "terminalStates": {
+      "@id": "sro:terminalStates",
+      "@type": "@id"
+    },
+    "relatesTo": {
+      "@id": "sro:relatesTo",
+      "@type": "@id"
+    },
+    "emitsEvent": {
+      "@id": "sro:emitsEvent",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "sro:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "sro:to",
+      "@type": "@id"
+    },
+    "precondition": "sro:precondition",
+    "postcondition": "sro:postcondition",
+    "Entity": "sro:Entity",
+    "Operation": "sro:Operation",
+    "State": "sro:State"
+  },
+  "@graph": [
+    {
+      "id": "ica:SDLCBuildTestAssistant",
+      "type": "Entity",
+      "name": "SDLCBuildTestAssistant",
+      "description": "Assistant for software development lifecycle build and test activities",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "cicdTools": "string",
+        "buildAccuracy": "number",
+        "testAutomationRate": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "buildAccuracy must be >= 0.95",
+        "testAutomationRate must be between 0 and 1",
+        "cicdTools must include at least one tool"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:AccuracyMetric"],
+      "emitsEvent": ["ica:BuildExecuted", "ica:TestsAutomated"]
+    },
+    {
+      "id": "ica:SDLCDiscoveryAssistant",
+      "type": "Entity",
+      "name": "SDLCDiscoveryAssistant",
+      "description": "Assistant for requirements discovery and analysis in SDLC",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "discoveryTools": "string",
+        "requirementsCoverage": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "requirementsCoverage must be >= 0.90"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:CoverageMetric"],
+      "emitsEvent": ["ica:RequirementsDiscovered", "ica:RequirementsAnalyzed"]
+    },
+    {
+      "id": "ica:SDLCDeployManageAssistant",
+      "type": "Entity",
+      "name": "SDLCDeployManageAssistant",
+      "description": "Assistant for deployment and management activities in SDLC",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "deploymentTools": "string",
+        "deploymentSuccessRate": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "deploymentSuccessRate must be >= 0.95"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement"],
+      "emitsEvent": ["ica:DeploymentExecuted", "ica:DeploymentValidated"]
+    },
+    {
+      "id": "ica:SDLCDesignAssistant",
+      "type": "Entity",
+      "name": "SDLCDesignAssistant",
+      "description": "Assistant for software design and architecture activities",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "designTools": "string",
+        "designPatternAccuracy": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "designPatternAccuracy must be >= 0.90"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:AccuracyMetric"],
+      "emitsEvent": ["ica:DesignCreated", "ica:ArchitectureValidated"]
+    },
+    {
+      "id": "ica:ProjectManagementAssistant",
+      "type": "Entity",
+      "name": "ProjectManagementAssistant",
+      "description": "Assistant for project planning, execution, and closure",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "pmTools": "string",
+        "scheduleCompliance": "number",
+        "budgetCompliance": "number",
+        "stakeholderSatisfaction": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "scheduleCompliance must be >= 0.85",
+        "budgetCompliance must be >= 0.90",
+        "stakeholderSatisfaction must be >= 7.0"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:SatisfactionMetric"],
+      "emitsEvent": ["ica:ProjectPlanned", "ica:MilestoneReached"]
+    },
+    {
+      "id": "ica:FinanceTransformationAssistant",
+      "type": "Entity",
+      "name": "FinanceTransformationAssistant",
+      "description": "Assistant for finance transformation and ERP implementation",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "financeModules": "string",
+        "financialAccuracy": "number",
+        "complianceScore": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "financialAccuracy must be 1.0 for production",
+        "complianceScore must be >= 0.95"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:ComplianceMetric"],
+      "emitsEvent": ["ica:FinancialTransactionProcessed", "ica:ComplianceValidated"]
+    },
+    {
+      "id": "ica:QualityEngineeringAssistant",
+      "type": "Entity",
+      "name": "QualityEngineeringAssistant",
+      "description": "Assistant for testing strategies, processes, and tools",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "qaTools": "string",
+        "testCoverage": "number",
+        "defectDetectionRate": "number",
+        "automationRate": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "testCoverage must be >= 0.90",
+        "defectDetectionRate must be >= 0.85",
+        "automationRate must be between 0 and 1"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:CoverageMetric"],
+      "emitsEvent": ["ica:TestStrategyDefined", "ica:DefectDetected"]
+    },
+    {
+      "id": "ica:DiscoveryAssistant",
+      "type": "Entity",
+      "name": "DiscoveryAssistant",
+      "description": "Assistant for discovery, strategy, and consulting activities",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "insightQuality": "number",
+        "recommendationRelevance": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "insightQuality must be >= 0.80",
+        "recommendationRelevance must be >= 0.85"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:AccuracyMetric"],
+      "emitsEvent": ["ica:InsightGenerated", "ica:RecommendationProvided"]
+    },
+    {
+      "id": "ica:MigrationAssistant",
+      "type": "Entity",
+      "name": "MigrationAssistant",
+      "description": "Assistant for system migration strategies and execution",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "migrationTools": "string",
+        "dataIntegrity": "number",
+        "cutoverTime": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "dataIntegrity must be 1.0",
+        "cutoverTime must be minimized"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:AccuracyMetric"],
+      "emitsEvent": ["ica:MigrationPlanned", "ica:MigrationExecuted", "ica:DataValidated"]
+    },
+    {
+      "id": "ica:ManageAssistant",
+      "type": "Entity",
+      "name": "ManageAssistant",
+      "description": "Assistant for IT service management and operations",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "itsmTools": "string",
+        "meanTimeToResolution": "number",
+        "serviceAvailability": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "serviceAvailability must be >= 0.999",
+        "meanTimeToResolution must be minimized"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:ReliabilityMetric"],
+      "emitsEvent": ["ica:IncidentManaged", "ica:ServiceRestored"]
+    },
+    {
+      "id": "ica:ModernizationAssistant",
+      "type": "Entity",
+      "name": "ModernizationAssistant",
+      "description": "Assistant for legacy application modernization",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "modernizationPlatforms": "string",
+        "technicalDebtReduction": "number",
+        "performanceImprovement": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "technicalDebtReduction must be measurable",
+        "performanceImprovement must be positive"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:LatencyMetric"],
+      "emitsEvent": ["ica:ApplicationModernized", "ica:PerformanceImproved"]
+    },
+    {
+      "id": "ica:BusinessOperationsAssistant",
+      "type": "Entity",
+      "name": "BusinessOperationsAssistant",
+      "description": "Assistant for business operations optimization",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "operationsTools": "string",
+        "costReduction": "number",
+        "efficiencyImprovement": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "costReduction must be measurable",
+        "efficiencyImprovement must be positive"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement"],
+      "emitsEvent": ["ica:ProcessOptimized", "ica:CostReduced"]
+    },
+    {
+      "id": "ica:EverydayAssistant",
+      "type": "Entity",
+      "name": "EverydayAssistant",
+      "description": "Assistant for daily tasks and employee productivity",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "everydayTools": "string",
+        "userSatisfaction": "number",
+        "resolutionRate": "number",
+        "adoptionRate": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "userSatisfaction must be >= 7.0",
+        "resolutionRate must be >= 0.85",
+        "adoptionRate must be between 0 and 1"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:SatisfactionMetric"],
+      "emitsEvent": ["ica:QueryResolved", "ica:UserAssisted"]
+    },
+    {
+      "id": "ica:AIGovernanceAssistant",
+      "type": "Entity",
+      "name": "AIGovernanceAssistant",
+      "description": "Assistant for AI governance and ethics training",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "governanceTools": "string",
+        "conceptComprehension": "number",
+        "regulatoryCompliance": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "conceptComprehension must be >= 0.90",
+        "regulatoryCompliance must be >= 0.95"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:ComplianceMetric"],
+      "emitsEvent": ["ica:EthicsTrainingCompleted", "ica:ComplianceValidated"]
+    },
+    {
+      "id": "ica:TalentFrameworksAssistant",
+      "type": "Entity",
+      "name": "TalentFrameworksAssistant",
+      "description": "Assistant for talent framework generation and management",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "talentTools": "string",
+        "competencyCoverage": "number",
+        "careerMappingAccuracy": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "competencyCoverage must be >= 0.90",
+        "careerMappingAccuracy must be >= 0.85"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": ["ica:AssistantDeprecated"],
+      "relatesTo": ["ica:TestSuite", "ica:Requirement", "ica:CoverageMetric"],
+      "emitsEvent": ["ica:FrameworkGenerated", "ica:CareerPathMapped"]
+    },
+    {
+      "id": "ica:AssistantDevelopment",
+      "type": "State",
+      "name": "AssistantDevelopment",
+      "description": "Assistant is in development phase"
+    },
+    {
+      "id": "ica:AssistantTesting",
+      "type": "State",
+      "name": "AssistantTesting",
+      "description": "Assistant is being tested"
+    },
+    {
+      "id": "ica:AssistantDeployed",
+      "type": "State",
+      "name": "AssistantDeployed",
+      "description": "Assistant is deployed and operational"
+    },
+    {
+      "id": "ica:AssistantDeprecated",
+      "type": "State",
+      "name": "AssistantDeprecated",
+      "description": "Assistant has been deprecated"
+    }
+  ]
+}

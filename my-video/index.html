@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at top left, rgba(59, 130, 246, 0.28), transparent 34%),
+          radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.22), transparent 30%),
+          linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+        color: #f8fafc;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        position: relative;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.04), transparent 35%),
+          linear-gradient(300deg, rgba(56, 189, 248, 0.08), transparent 40%);
+      }
+
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+      }
+
+      .glow {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(80px);
+        opacity: 0.55;
+      }
+
+      .glow-a {
+        top: 120px;
+        left: 120px;
+        width: 420px;
+        height: 420px;
+        background: rgba(59, 130, 246, 0.35);
+      }
+
+      .glow-b {
+        right: 180px;
+        bottom: 120px;
+        width: 360px;
+        height: 360px;
+        background: rgba(16, 185, 129, 0.28);
+      }
+
+      .panel {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 90px;
+        bottom: 90px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 40px;
+        background: rgba(15, 23, 42, 0.72);
+        box-shadow:
+          0 30px 80px rgba(15, 23, 42, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(18px);
+      }
+
+      .section {
+        position: absolute;
+        inset: 0;
+        padding: 96px 110px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        background: rgba(30, 41, 59, 0.72);
+        color: #93c5fd;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: #38bdf8;
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+      }
+
+      .title {
+        margin-top: 28px;
+        max-width: 1180px;
+        font-size: 74px;
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .title strong {
+        color: #67e8f9;
+      }
+
+      .body-copy {
+        margin-top: 28px;
+        max-width: 1040px;
+        font-size: 31px;
+        line-height: 1.45;
+        color: rgba(226, 232, 240, 0.92);
+      }
+
+      .body-copy strong {
+        color: #f8fafc;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 34px;
+        margin-top: 38px;
+        align-items: stretch;
+      }
+
+      .card {
+        border-radius: 30px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(15, 23, 42, 0.72);
+        padding: 30px 32px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+
+      .card h3 {
+        font-size: 28px;
+        color: #cbd5e1;
+        margin-bottom: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .card p,
+      .card li {
+        font-size: 26px;
+        line-height: 1.42;
+        color: rgba(226, 232, 240, 0.9);
+      }
+
+      .card ul {
+        list-style: none;
+        display: grid;
+        gap: 16px;
+      }
+
+      .card li {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 12px;
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #38bdf8, #34d399);
+      }
+
+      .metric-row {
+        display: flex;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .metric {
+        flex: 1;
+        min-height: 150px;
+        border-radius: 24px;
+        padding: 24px 26px;
+        background: rgba(8, 15, 30, 0.72);
+        border: 1px solid rgba(96, 165, 250, 0.16);
+      }
+
+      .metric-label {
+        font-size: 20px;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .metric-value {
+        margin-top: 16px;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .metric-note {
+        margin-top: 10px;
+        font-size: 22px;
+        line-height: 1.35;
+        color: rgba(203, 213, 225, 0.88);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 18px;
+        margin-top: 34px;
+      }
+
+      .timeline-step {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 22px;
+        align-items: start;
+        padding: 22px 24px;
+        border-radius: 24px;
+        background: rgba(15, 23, 42, 0.68);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+      }
+
+      .timeline-step .step-number {
+        font-size: 44px;
+        font-weight: 800;
+        color: #67e8f9;
+      }
+
+      .timeline-step h4 {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+
+      .timeline-step p {
+        font-size: 24px;
+        line-height: 1.42;
+        color: rgba(226, 232, 240, 0.9);
+      }
+
+      .frontend-shell {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+        min-height: 520px;
+      }
+
+      .frontend-sidebar {
+        border-radius: 28px;
+        padding: 26px 22px;
+        background: linear-gradient(180deg, rgba(22, 27, 46, 0.98) 0%, rgba(31, 41, 68, 0.98) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .frontend-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .frontend-brand-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: #ffffff;
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      }
+
+      .frontend-brand-title {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .frontend-brand-subtitle {
+        margin-top: 4px;
+        font-size: 16px;
+        color: rgba(219, 228, 255, 0.74);
+      }
+
+      .frontend-nav {
+        display: grid;
+        gap: 10px;
+      }
+
+      .frontend-nav-item {
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(219, 228, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+        color: #dbe4ff;
+        font-size: 18px;
+      }
+
+      .frontend-status {
+        margin-top: auto;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(219, 228, 255, 0.08);
+      }
+
+      .frontend-status-label {
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(219, 228, 255, 0.7);
+      }
+
+      .frontend-status-pill {
+        margin-top: 10px;
+        display: inline-flex;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.22);
+        color: #eef2ff;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .frontend-main {
+        border-radius: 28px;
+        padding: 28px 30px;
+        background:
+          radial-gradient(circle at top left, rgba(79, 70, 229, 0.12), transparent 28%),
+          linear-gradient(180deg, #f8f9fc 0%, #eef2ff 100%);
+        color: #111827;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+      }
+
+      .frontend-hero {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-start;
+      }
+
+      .frontend-hero-eyebrow {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4f46e5;
+      }
+
+      .frontend-hero-title {
+        margin-top: 10px;
+        font-size: 42px;
+        line-height: 1.05;
+        font-weight: 800;
+      }
+
+      .frontend-hero-description {
+        margin-top: 12px;
+        max-width: 720px;
+        font-size: 20px;
+        line-height: 1.5;
+        color: #5b6475;
+      }
+
+      .frontend-badges {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .frontend-badge {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .frontend-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .frontend-card {
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        padding: 22px;
+      }
+
+      .frontend-card-title {
+        font-size: 16px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5b6475;
+      }
+
+      .frontend-card-heading {
+        margin-top: 8px;
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .frontend-input {
+        margin-top: 18px;
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: #ffffff;
+        font-size: 18px;
+        color: #111827;
+      }
+
+      .frontend-button {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: #4f46e5;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .frontend-kpis {
+        display: grid;
+        gap: 14px;
+      }
+
+      .frontend-kpi {
+        border-radius: 18px;
+        padding: 18px;
+        background: rgba(79, 70, 229, 0.08);
+      }
+
+      .frontend-kpi-label {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5b6475;
+      }
+
+      .frontend-kpi-value {
+        margin-top: 10px;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .frontend-steps {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .frontend-step {
+        border-radius: 20px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+      }
+
+      .frontend-step-number {
+        font-size: 14px;
+        font-weight: 700;
+        color: #4f46e5;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .frontend-step-title {
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .frontend-step-copy {
+        margin-top: 10px;
+        font-size: 18px;
+        line-height: 1.45;
+        color: #5b6475;
+      }
+
+      .footer-note {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        bottom: 54px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgba(148, 163, 184, 0.92);
+        font-size: 22px;
+      }
+
+      .footer-pill {
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+      }
+
+      .accent-line {
+        width: 180px;
+        height: 4px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38bdf8, #34d399);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="36"
+      data-width="1920"
+      data-height="1080"
+    >
+      <audio
+        id="narration-audio"
+        class="clip"
+        data-start="0"
+        data-duration="36"
+        data-track-index="0"
+        data-volume="1"
+        src="assets/narracion-es.wav"
+      ></audio>
+
+      <div class="backdrop"></div>
+      <div class="grid"></div>
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+      <div class="panel"></div>
+
+      <section
+        id="scene-1"
+        class="clip section"
+        data-start="0"
+        data-duration="9"
+        data-track-index="1"
+      >
+        <div class="eyebrow">Proyecto ICA · Context Studio</div>
+        <h1 class="title">
+          Un framework para <strong>crear, probar y mejorar</strong> asistentes con estándares de
+          calidad.
+        </h1>
+        <p class="body-copy">
+          Este proyecto nace porque muchas organizaciones quieren usar asistentes de IA, pero no
+          siempre cuentan con una forma clara de validar <strong>funcionalidad</strong>,
+          <strong>seguridad</strong>, <strong>rendimiento</strong> y trazabilidad.
+        </p>
+
+        <div class="metric-row">
+          <div class="metric">
+            <div class="metric-label">Problema</div>
+            <div class="metric-value">Falta de marco común</div>
+            <div class="metric-note">
+              Sin una base compartida, cada equipo evalúa asistentes con criterios distintos.
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Impacto</div>
+            <div class="metric-value">Más riesgo</div>
+            <div class="metric-note">
+              Se dificulta certificar calidad, comparar resultados y escalar buenas prácticas.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="scene-2"
+        class="clip section"
+        data-start="9"
+        data-duration="9"
+        data-track-index="2"
+      >
+        <div class="eyebrow">La solución</div>
+        <h2 class="title">
+          Convertimos el conocimiento del proyecto en una <strong>estructura reutilizable</strong>.
+        </h2>
+
+        <div class="two-column">
+          <div class="card">
+            <h3>Qué incluye</h3>
+            <ul>
+              <li>Requisitos funcionales para definir qué debe hacer cada asistente.</li>
+              <li>Requisitos no funcionales para medir cómo debe comportarse en producción.</li>
+              <li>Guías de testing para seguridad, eficiencia, calidad y mejora continua.</li>
+              <li>Una aplicación web para analizar asistentes desde una URL de forma accesible.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Resultado esperado</h3>
+            <p>
+              El framework permite que cualquier persona pueda crear y evaluar asistentes con una
+              ruta clara, desde pruebas básicas hasta niveles de certificación más avanzados.
+            </p>
+            <div class="metric-row">
+              <div class="metric">
+                <div class="metric-label">Cobertura</div>
+                <div class="metric-value">360°</div>
+                <div class="metric-note">Funcionalidad, seguridad, eficiencia y operación.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="scene-3"
+        class="clip section"
+        data-start="18"
+        data-duration="9"
+        data-track-index="3"
+      >
+        <div class="eyebrow">Frontend desarrollado</div>
+        <h2 class="title">
+          Construimos <strong>Assistant Testing Web</strong> como un dashboard para analizar
+          asistentes desde una URL.
+        </h2>
+
+        <div class="frontend-shell">
+          <div class="frontend-sidebar">
+            <div class="frontend-brand">
+              <div class="frontend-brand-badge">AT</div>
+              <div>
+                <div class="frontend-brand-title">Assistant Testing</div>
+                <div class="frontend-brand-subtitle">Professional Dashboard</div>
+              </div>
+            </div>
+
+            <div class="frontend-nav">
+              <div class="frontend-nav-item">Resumen general</div>
+              <div class="frontend-nav-item">Modelo</div>
+              <div class="frontend-nav-item">Contexto</div>
+              <div class="frontend-nav-item">Estado MCP</div>
+              <div class="frontend-nav-item">Notas del análisis</div>
+            </div>
+
+            <div class="frontend-status">
+              <div class="frontend-status-label">Estado actual</div>
+              <div class="frontend-status-pill">Análisis disponible</div>
+            </div>
+          </div>
+
+          <div class="frontend-main">
+            <div class="frontend-hero">
+              <div>
+                <div class="frontend-hero-eyebrow">Context Studio Assistant Intelligence</div>
+                <div class="frontend-hero-title">Panel de control del asistente</div>
+                <div class="frontend-hero-description">
+                  Visualiza el resumen del asistente, el modelo estimado, el contexto y el estado
+                  de integración con MCP desde una experiencia tipo dashboard.
+                </div>
+              </div>
+
+              <div class="frontend-badges">
+                <div class="frontend-badge">Deploy-ready</div>
+                <div class="frontend-badge">Next.js + MCP</div>
+              </div>
+            </div>
+
+            <div class="frontend-grid">
+              <div class="frontend-card">
+                <div class="frontend-card-title">Ingreso</div>
+                <div class="frontend-card-heading">Analizar asistente</div>
+                <input
+                  class="frontend-input"
+                  type="text"
+                  value="https://servicesessentials.ibm.com/.../assistants/abc-123"
+                  readonly
+                />
+                <div class="frontend-button">Analizar asistente</div>
+              </div>
+
+              <div class="frontend-kpis">
+                <div class="frontend-kpi">
+                  <div class="frontend-kpi-label">Modelo</div>
+                  <div class="frontend-kpi-value">granite-3-8b-instruct</div>
+                </div>
+                <div class="frontend-kpi">
+                  <div class="frontend-kpi-label">Contexto</div>
+                  <div class="frontend-kpi-value">Pendiente de resolver</div>
+                </div>
+                <div class="frontend-kpi">
+                  <div class="frontend-kpi-label">Estado MCP</div>
+                  <div class="frontend-kpi-value">Configuración incompleta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="scene-4"
+        class="clip section"
+        data-start="27"
+        data-duration="9"
+        data-track-index="4"
+      >
+        <div class="eyebrow">Cómo usarlo</div>
+        <h2 class="title">
+          El flujo del frontend es simple: <strong>pegar la URL, analizar y revisar el resumen</strong>.
+        </h2>
+
+        <div class="frontend-steps">
+          <div class="frontend-step">
+            <div class="frontend-step-number">Paso 1</div>
+            <div class="frontend-step-title">Pega la URL</div>
+            <div class="frontend-step-copy">
+              El usuario ingresa la URL del asistente en el formulario principal del dashboard.
+            </div>
+          </div>
+
+          <div class="frontend-step">
+            <div class="frontend-step-number">Paso 2</div>
+            <div class="frontend-step-title">Ejecuta el análisis</div>
+            <div class="frontend-step-copy">
+              El backend procesa la URL, extrae el assistantId y valida si la configuración MCP está disponible.
+            </div>
+          </div>
+
+          <div class="frontend-step">
+            <div class="frontend-step-number">Paso 3</div>
+            <div class="frontend-step-title">Consulta el resultado</div>
+            <div class="frontend-step-copy">
+              El panel muestra nombre, contexto, modelo, estado MCP y notas para continuar la integración.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="step-number">01</div>
+            <div>
+              <h4>Interfaz clara</h4>
+              <p>
+                El sidebar organiza la navegación y el estado actual del análisis en una sola vista.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-number">02</div>
+            <div>
+              <h4>Backend preparado</h4>
+              <p>
+                El endpoint recibe la URL, extrae el identificador y deja lista la integración real con MCP.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-number">03</div>
+            <div>
+              <h4>Base para crecer</h4>
+              <p>
+                Este MVP permite evolucionar hacia una experiencia más completa con resultados, validaciones y autenticación empresarial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        id="footer"
+        class="clip footer-note"
+        data-start="0"
+        data-duration="36"
+        data-track-index="5"
+      >
+        <div class="footer-pill">Framework de Testing para Asistentes ICA</div>
+        <div class="accent-line"></div>
+        <div class="footer-pill">Problema · Solución · Frontend · Uso</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.from("#scene-1 .eyebrow", { opacity: 0, y: 24, duration: 0.6, ease: "power2.out" }, 0);
+      tl.from("#scene-1 .title", { opacity: 0, y: 40, duration: 0.9, ease: "power2.out" }, 0.2);
+      tl.from(
+        "#scene-1 .body-copy, #scene-1 .metric",
+        { opacity: 0, y: 36, duration: 0.8, stagger: 0.12, ease: "power2.out" },
+        0.45,
+      );
+
+      tl.from("#scene-2 .eyebrow", { opacity: 0, y: 24, duration: 0.6, ease: "power2.out" }, 9);
+      tl.from("#scene-2 .title", { opacity: 0, y: 40, duration: 0.9, ease: "power2.out" }, 9.2);
+      tl.from(
+        "#scene-2 .card, #scene-2 .metric",
+        { opacity: 0, y: 36, duration: 0.8, stagger: 0.14, ease: "power2.out" },
+        9.45,
+      );
+
+      tl.from("#scene-3 .eyebrow", { opacity: 0, y: 24, duration: 0.6, ease: "power2.out" }, 18);
+      tl.from("#scene-3 .title", { opacity: 0, y: 40, duration: 0.9, ease: "power2.out" }, 18.2);
+      tl.from(
+        "#scene-3 .frontend-sidebar, #scene-3 .frontend-main",
+        { opacity: 0, y: 34, duration: 0.85, stagger: 0.12, ease: "power2.out" },
+        18.45,
+      );
+      tl.from(
+        "#scene-3 .frontend-nav-item, #scene-3 .frontend-badge, #scene-3 .frontend-card, #scene-3 .frontend-kpi",
+        { opacity: 0, y: 24, duration: 0.6, stagger: 0.08, ease: "power2.out" },
+        18.8,
+      );
+
+      tl.from("#scene-4 .eyebrow", { opacity: 0, y: 24, duration: 0.6, ease: "power2.out" }, 27);
+      tl.from("#scene-4 .title", { opacity: 0, y: 40, duration: 0.9, ease: "power2.out" }, 27.2);
+      tl.from(
+        "#scene-4 .frontend-step, #scene-4 .timeline-step",
+        { opacity: 0, y: 34, duration: 0.75, stagger: 0.12, ease: "power2.out" },
+        27.45,
+      );
+
+      tl.from("#footer", { opacity: 0, y: 20, duration: 0.8, ease: "power2.out" }, 0.3);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

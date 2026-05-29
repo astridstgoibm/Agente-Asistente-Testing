@@ -1,0 +1,319 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "ica": "https://ontology.ica-testing.org/",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "attributes": "sro:attributes",
+    "identityKey": "sro:identityKey",
+    "humanRef": "sro:humanRef",
+    "invariant": "sro:invariant",
+    "hasState": {
+      "@id": "sro:hasState",
+      "@type": "@id"
+    },
+    "initialState": {
+      "@id": "sro:initialState",
+      "@type": "@id"
+    },
+    "terminalStates": {
+      "@id": "sro:terminalStates",
+      "@type": "@id"
+    },
+    "relatesTo": {
+      "@id": "sro:relatesTo",
+      "@type": "@id"
+    },
+    "emitsEvent": {
+      "@id": "sro:emitsEvent",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "sro:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "sro:to",
+      "@type": "@id"
+    },
+    "precondition": "sro:precondition",
+    "postcondition": "sro:postcondition",
+    "Entity": "sro:Entity",
+    "Operation": "sro:Operation",
+    "State": "sro:State"
+  },
+  "@graph": [
+    {
+      "id": "ica:WorkdayAssistant",
+      "type": "Entity",
+      "name": "WorkdayAssistant",
+      "description": "Assistant for Workday HCM implementation, configuration, and support",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "workdayModules": "string",
+        "workdayIntegrations": "string",
+        "payrollAccuracy": "number",
+        "laborComplianceScore": "number",
+        "employeeSatisfactionScore": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "payrollAccuracy must be >= 0.9999 for production",
+        "laborComplianceScore must be >= 0.95",
+        "workdayModules must include at least one module",
+        "version must follow semantic versioning"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": [
+        "ica:AssistantDeprecated"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:ComplianceMetric",
+        "ica:AccuracyMetric",
+        "ica:SatisfactionMetric"
+      ],
+      "emitsEvent": [
+        "ica:AssistantDeployed",
+        "ica:PayrollProcessed",
+        "ica:ComplianceValidated"
+      ]
+    },
+    {
+      "id": "ica:SalesforceAssistant",
+      "type": "Entity",
+      "name": "SalesforceAssistant",
+      "description": "Assistant for Salesforce CRM implementation, customization, and optimization",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "salesforceClouds": "string",
+        "salesforceIntegrations": "string",
+        "userAdoptionRate": "number",
+        "pipelineAccuracy": "number",
+        "salesCycleSpeed": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "userAdoptionRate must be between 0 and 1",
+        "pipelineAccuracy must be >= 0.85",
+        "salesforceClouds must include at least one cloud",
+        "version must follow semantic versioning"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": [
+        "ica:AssistantDeprecated"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:AccuracyMetric",
+        "ica:SatisfactionMetric",
+        "ica:LatencyMetric"
+      ],
+      "emitsEvent": [
+        "ica:AssistantDeployed",
+        "ica:PipelineUpdated",
+        "ica:SalesProcessOptimized"
+      ]
+    },
+    {
+      "id": "ica:SAPSuccessFactorsAssistant",
+      "type": "Entity",
+      "name": "SAPSuccessFactorsAssistant",
+      "description": "Assistant for SAP SuccessFactors talent management implementation",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "successFactorsModules": "string",
+        "successFactorsIntegrations": "string",
+        "evaluationCoverage": "number",
+        "compensationAccuracy": "number",
+        "talentRetentionScore": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "evaluationCoverage must be >= 0.90",
+        "compensationAccuracy must be >= 0.98",
+        "successFactorsModules must include at least one module",
+        "version must follow semantic versioning"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": [
+        "ica:AssistantDeprecated"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:CoverageMetric",
+        "ica:AccuracyMetric"
+      ],
+      "emitsEvent": [
+        "ica:AssistantDeployed",
+        "ica:PerformanceEvaluated",
+        "ica:CompensationCalculated"
+      ]
+    },
+    {
+      "id": "ica:OracleApplicationsAssistant",
+      "type": "Entity",
+      "name": "OracleApplicationsAssistant",
+      "description": "Assistant for Oracle Applications (ERP, HCM, CX) implementation",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "oracleModules": "string",
+        "oracleIntegrations": "string",
+        "configurationAccuracy": "number",
+        "reportingSpeed": "number",
+        "systemAvailability": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "configurationAccuracy must be >= 0.95",
+        "systemAvailability must be >= 0.999",
+        "reportingSpeed must be < 5000ms",
+        "oracleModules must include at least one module",
+        "version must follow semantic versioning"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": [
+        "ica:AssistantDeprecated"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:AccuracyMetric",
+        "ica:LatencyMetric",
+        "ica:ReliabilityMetric"
+      ],
+      "emitsEvent": [
+        "ica:AssistantDeployed",
+        "ica:ModuleConfigured",
+        "ica:ReportGenerated"
+      ]
+    },
+    {
+      "id": "ica:AdobeAssistant",
+      "type": "Entity",
+      "name": "AdobeAssistant",
+      "description": "Assistant for Adobe Experience Cloud implementation",
+      "identityKey": "assistantId: UUID",
+      "humanRef": "assistantName",
+      "attributes": {
+        "assistantId": "string",
+        "assistantName": "string",
+        "version": "string",
+        "adobeProducts": "string",
+        "adobeIntegrations": "string",
+        "conversionRate": "number",
+        "userEngagementScore": "number",
+        "personalizationEffectiveness": "number",
+        "deploymentEnvironment": "DEVELOPMENT|STAGING|PRODUCTION",
+        "status": "DEVELOPMENT|TESTING|DEPLOYED|DEPRECATED"
+      },
+      "invariant": [
+        "assistantName must be unique",
+        "conversionRate must be between 0 and 1",
+        "userEngagementScore must be between 0 and 10",
+        "personalizationEffectiveness must be >= 0.80",
+        "adobeProducts must include at least one product",
+        "version must follow semantic versioning"
+      ],
+      "hasState": [
+        "ica:AssistantDevelopment",
+        "ica:AssistantTesting",
+        "ica:AssistantDeployed",
+        "ica:AssistantDeprecated"
+      ],
+      "initialState": "ica:AssistantDevelopment",
+      "terminalStates": [
+        "ica:AssistantDeprecated"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:AccuracyMetric",
+        "ica:SatisfactionMetric"
+      ],
+      "emitsEvent": [
+        "ica:AssistantDeployed",
+        "ica:ExperienceCreated",
+        "ica:CampaignOptimized"
+      ]
+    },
+    {
+      "id": "ica:AssistantDevelopment",
+      "type": "State",
+      "name": "AssistantDevelopment",
+      "description": "Assistant is in development phase"
+    },
+    {
+      "id": "ica:AssistantTesting",
+      "type": "State",
+      "name": "AssistantTesting",
+      "description": "Assistant is being tested"
+    },
+    {
+      "id": "ica:AssistantDeployed",
+      "type": "State",
+      "name": "AssistantDeployed",
+      "description": "Assistant is deployed and operational"
+    },
+    {
+      "id": "ica:AssistantDeprecated",
+      "type": "State",
+      "name": "AssistantDeprecated",
+      "description": "Assistant has been deprecated"
+    }
+  ]
+}

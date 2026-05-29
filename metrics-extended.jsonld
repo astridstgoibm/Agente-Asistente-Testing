@@ -1,0 +1,392 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "ica": "https://ontology.ica-testing.org/",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "attributes": "sro:attributes",
+    "identityKey": "sro:identityKey",
+    "humanRef": "sro:humanRef",
+    "invariant": "sro:invariant",
+    "hasState": {
+      "@id": "sro:hasState",
+      "@type": "@id"
+    },
+    "initialState": {
+      "@id": "sro:initialState",
+      "@type": "@id"
+    },
+    "terminalStates": {
+      "@id": "sro:terminalStates",
+      "@type": "@id"
+    },
+    "relatesTo": {
+      "@id": "sro:relatesTo",
+      "@type": "@id"
+    },
+    "emitsEvent": {
+      "@id": "sro:emitsEvent",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "sro:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "sro:to",
+      "@type": "@id"
+    },
+    "precondition": "sro:precondition",
+    "postcondition": "sro:postcondition",
+    "Entity": "sro:Entity",
+    "Operation": "sro:Operation",
+    "State": "sro:State"
+  },
+  "@graph": [
+    {
+      "id": "ica:ComplianceMetric",
+      "type": "Entity",
+      "name": "ComplianceMetric",
+      "description": "Measures compliance with regulatory standards and industry requirements",
+      "identityKey": "metricId: UUID",
+      "humanRef": "metricName",
+      "attributes": {
+        "metricId": "string",
+        "metricName": "string",
+        "complianceStandard": "GDPR|HIPAA|SOC2|ISO_27001|PCI_DSS|CCPA|FERPA",
+        "complianceScore": "number",
+        "violations": "number",
+        "auditTrail": "string",
+        "lastAuditDate": "string",
+        "nextAuditDate": "string",
+        "complianceStatus": "COMPLIANT|NON_COMPLIANT|PARTIALLY_COMPLIANT|UNDER_REVIEW",
+        "remediationPlan": "string|null",
+        "threshold": "number",
+        "meetsThreshold": "boolean"
+      },
+      "invariant": [
+        "complianceScore must be between 0 and 1",
+        "violations must be non-negative",
+        "If complianceStatus is COMPLIANT, violations must be 0",
+        "If complianceStatus is NON_COMPLIANT, remediationPlan must be defined",
+        "threshold must be between 0 and 1"
+      ],
+      "hasState": [
+        "ica:MetricCollecting",
+        "ica:MetricAnalyzing",
+        "ica:MetricCompliant",
+        "ica:MetricNonCompliant"
+      ],
+      "initialState": "ica:MetricCollecting",
+      "terminalStates": [
+        "ica:MetricCompliant",
+        "ica:MetricNonCompliant"
+      ],
+      "relatesTo": [
+        "ica:TestCase",
+        "ica:ICAAssistant",
+        "ica:CertificationCriteria"
+      ],
+      "emitsEvent": [
+        "ica:ComplianceValidated",
+        "ica:ViolationDetected",
+        "ica:AuditCompleted"
+      ]
+    },
+    {
+      "id": "ica:SatisfactionMetric",
+      "type": "Entity",
+      "name": "SatisfactionMetric",
+      "description": "Measures user satisfaction and experience quality",
+      "identityKey": "metricId: UUID",
+      "humanRef": "metricName",
+      "attributes": {
+        "metricId": "string",
+        "metricName": "string",
+        "userSatisfactionScore": "number",
+        "netPromoterScore": "number",
+        "taskSuccessRate": "number",
+        "frustrationEvents": "number",
+        "customerEffortScore": "number",
+        "recommendationRate": "number",
+        "averageSessionDuration": "number",
+        "returnUserRate": "number",
+        "threshold": "number",
+        "meetsThreshold": "boolean"
+      },
+      "invariant": [
+        "userSatisfactionScore must be between 0 and 10",
+        "netPromoterScore must be between -100 and 100",
+        "taskSuccessRate must be between 0 and 1",
+        "frustrationEvents must be non-negative",
+        "customerEffortScore must be between 1 and 7",
+        "recommendationRate must be between 0 and 1",
+        "returnUserRate must be between 0 and 1"
+      ],
+      "hasState": [
+        "ica:MetricCollecting",
+        "ica:MetricAnalyzing",
+        "ica:MetricSatisfactory",
+        "ica:MetricUnsatisfactory"
+      ],
+      "initialState": "ica:MetricCollecting",
+      "terminalStates": [
+        "ica:MetricSatisfactory",
+        "ica:MetricUnsatisfactory"
+      ],
+      "relatesTo": [
+        "ica:TestCase",
+        "ica:ICAAssistant",
+        "ica:UsabilityTest"
+      ],
+      "emitsEvent": [
+        "ica:SatisfactionMeasured",
+        "ica:FrustrationDetected",
+        "ica:HighSatisfactionAchieved"
+      ]
+    },
+    {
+      "id": "ica:IntegrationHealthMetric",
+      "type": "Entity",
+      "name": "IntegrationHealthMetric",
+      "description": "Measures the health and reliability of integrations with external systems",
+      "identityKey": "metricId: UUID",
+      "humanRef": "metricName",
+      "attributes": {
+        "metricId": "string",
+        "metricName": "string",
+        "integratedSystem": "string",
+        "integrationUptime": "number",
+        "apiResponseTime": "number",
+        "dataConsistency": "number",
+        "errorRecoveryRate": "number",
+        "apiCallSuccessRate": "number",
+        "dataSyncLatency": "number",
+        "timeoutRate": "number",
+        "retrySuccessRate": "number",
+        "threshold": "number",
+        "meetsThreshold": "boolean"
+      },
+      "invariant": [
+        "integrationUptime must be between 0 and 1",
+        "apiResponseTime must be positive",
+        "dataConsistency must be between 0 and 1",
+        "errorRecoveryRate must be between 0 and 1",
+        "apiCallSuccessRate must be between 0 and 1",
+        "timeoutRate must be between 0 and 1",
+        "retrySuccessRate must be between 0 and 1",
+        "integratedSystem must be specified"
+      ],
+      "hasState": [
+        "ica:MetricCollecting",
+        "ica:MetricAnalyzing",
+        "ica:IntegrationHealthy",
+        "ica:IntegrationDegraded",
+        "ica:IntegrationFailed"
+      ],
+      "initialState": "ica:MetricCollecting",
+      "terminalStates": [
+        "ica:IntegrationHealthy",
+        "ica:IntegrationFailed"
+      ],
+      "relatesTo": [
+        "ica:TestCase",
+        "ica:ICAAssistant",
+        "ica:IntegrationTest"
+      ],
+      "emitsEvent": [
+        "ica:IntegrationHealthChecked",
+        "ica:IntegrationDegradationDetected",
+        "ica:IntegrationRecovered"
+      ]
+    },
+    {
+      "id": "ica:CoverageMetricExtended",
+      "type": "Entity",
+      "name": "CoverageMetricExtended",
+      "description": "Extended coverage metrics with additional dimensions",
+      "identityKey": "metricId: UUID",
+      "humanRef": "metricName",
+      "attributes": {
+        "metricId": "string",
+        "metricName": "string",
+        "requirementCoverage": "number",
+        "featureCoverage": "number",
+        "intentCoverage": "number",
+        "conversationPathCoverage": "number",
+        "edgeCaseCoverage": "number",
+        "codeCoverage": "number",
+        "integrationCoverage": "number",
+        "localizationCoverage": "number",
+        "accessibilityCoverage": "number",
+        "securityCoverage": "number",
+        "userPersonaCoverage": "number",
+        "errorScenarioCoverage": "number",
+        "threshold": "number",
+        "meetsThreshold": "boolean"
+      },
+      "invariant": [
+        "All coverage values must be between 0 and 1",
+        "requirementCoverage must be >= 0.80 for basic certification",
+        "At least one coverage dimension must be measured"
+      ],
+      "hasState": [
+        "ica:MetricCollecting",
+        "ica:MetricAnalyzing",
+        "ica:CoverageAdequate",
+        "ica:CoverageInadequate"
+      ],
+      "initialState": "ica:MetricCollecting",
+      "terminalStates": [
+        "ica:CoverageAdequate",
+        "ica:CoverageInadequate"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:TestCase",
+        "ica:Requirement",
+        "ica:CertificationCriteria"
+      ],
+      "emitsEvent": [
+        "ica:CoverageMeasured",
+        "ica:CoverageGapIdentified",
+        "ica:CoverageThresholdMet"
+      ]
+    },
+    {
+      "id": "ica:PerformanceMetricExtended",
+      "type": "Entity",
+      "name": "PerformanceMetricExtended",
+      "description": "Extended performance metrics with additional measurements",
+      "identityKey": "metricId: UUID",
+      "humanRef": "metricName",
+      "attributes": {
+        "metricId": "string",
+        "metricName": "string",
+        "averageLatency": "number",
+        "p50Latency": "number",
+        "p95Latency": "number",
+        "p99Latency": "number",
+        "throughput": "number",
+        "concurrentUserCapacity": "number",
+        "cpuUtilization": "number",
+        "memoryUtilization": "number",
+        "networkBandwidth": "number",
+        "scalabilityFactor": "number",
+        "threshold": "number",
+        "meetsThreshold": "boolean"
+      },
+      "invariant": [
+        "All latency values must be positive",
+        "throughput must be positive",
+        "concurrentUserCapacity must be positive integer",
+        "cpuUtilization must be between 0 and 1",
+        "memoryUtilization must be between 0 and 1",
+        "networkBandwidth must be positive",
+        "p99Latency >= p95Latency >= p50Latency >= averageLatency"
+      ],
+      "hasState": [
+        "ica:MetricCollecting",
+        "ica:MetricAnalyzing",
+        "ica:PerformanceOptimal",
+        "ica:PerformanceDegraded"
+      ],
+      "initialState": "ica:MetricCollecting",
+      "terminalStates": [
+        "ica:PerformanceOptimal",
+        "ica:PerformanceDegraded"
+      ],
+      "relatesTo": [
+        "ica:TestCase",
+        "ica:ICAAssistant",
+        "ica:PerformanceTest"
+      ],
+      "emitsEvent": [
+        "ica:PerformanceMeasured",
+        "ica:PerformanceDegradationDetected",
+        "ica:ScalabilityLimitReached"
+      ]
+    },
+    {
+      "id": "ica:MetricCollecting",
+      "type": "State",
+      "name": "MetricCollecting",
+      "description": "Metric data is being collected"
+    },
+    {
+      "id": "ica:MetricAnalyzing",
+      "type": "State",
+      "name": "MetricAnalyzing",
+      "description": "Metric data is being analyzed"
+    },
+    {
+      "id": "ica:MetricCompliant",
+      "type": "State",
+      "name": "MetricCompliant",
+      "description": "Metric meets compliance requirements"
+    },
+    {
+      "id": "ica:MetricNonCompliant",
+      "type": "State",
+      "name": "MetricNonCompliant",
+      "description": "Metric does not meet compliance requirements"
+    },
+    {
+      "id": "ica:MetricSatisfactory",
+      "type": "State",
+      "name": "MetricSatisfactory",
+      "description": "Metric meets satisfaction thresholds"
+    },
+    {
+      "id": "ica:MetricUnsatisfactory",
+      "type": "State",
+      "name": "MetricUnsatisfactory",
+      "description": "Metric does not meet satisfaction thresholds"
+    },
+    {
+      "id": "ica:IntegrationHealthy",
+      "type": "State",
+      "name": "IntegrationHealthy",
+      "description": "Integration is healthy and functioning properly"
+    },
+    {
+      "id": "ica:IntegrationDegraded",
+      "type": "State",
+      "name": "IntegrationDegraded",
+      "description": "Integration is experiencing degraded performance"
+    },
+    {
+      "id": "ica:IntegrationFailed",
+      "type": "State",
+      "name": "IntegrationFailed",
+      "description": "Integration has failed"
+    },
+    {
+      "id": "ica:CoverageAdequate",
+      "type": "State",
+      "name": "CoverageAdequate",
+      "description": "Test coverage meets requirements"
+    },
+    {
+      "id": "ica:CoverageInadequate",
+      "type": "State",
+      "name": "CoverageInadequate",
+      "description": "Test coverage does not meet requirements"
+    },
+    {
+      "id": "ica:PerformanceOptimal",
+      "type": "State",
+      "name": "PerformanceOptimal",
+      "description": "Performance meets or exceeds targets"
+    },
+    {
+      "id": "ica:PerformanceDegraded",
+      "type": "State",
+      "name": "PerformanceDegraded",
+      "description": "Performance is below acceptable thresholds"
+    }
+  ]
+}

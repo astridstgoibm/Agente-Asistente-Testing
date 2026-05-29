@@ -1,0 +1,19 @@
+Este proyecto responde a una necesidad muy concreta: evaluar asistentes de inteligencia artificial con criterios claros y consistentes.
+
+La problemática es que muchos equipos quieren usar asistentes, pero no siempre tienen una forma común de validar funcionalidad, seguridad, rendimiento y trazabilidad.
+
+La solución que construimos combina una ontología de testing, documentación práctica y un framework que permite crear, probar y mejorar asistentes con estándares de calidad profesionales.
+
+Además, desarrollamos un frontend en Next.js llamado Assistant Testing Web, pensado como un dashboard profesional para analizar asistentes de Context Studio desde una URL.
+
+La interfaz organiza la experiencia en un panel lateral, una vista ejecutiva con indicadores y una sección principal para ingresar la URL del asistente.
+
+Su uso es simple: primero, el usuario pega la URL del asistente en el formulario. Después, presiona el botón de análisis para enviar la solicitud al backend.
+
+En ese momento, el endpoint procesa la URL, extrae el assistantId, revisa si la configuración MCP y las credenciales están disponibles, y devuelve un resumen listo para mostrarse en pantalla.
+
+Con esa respuesta, el dashboard presenta el nombre del asistente, el contexto, el modelo estimado, el estado MCP y notas útiles para continuar la integración.
+
+Lo trabajamos en tres frentes: primero definimos la base conceptual con requisitos, relaciones y métricas; después documentamos guías de pruebas funcionales, seguridad, eficiencia y mejora continua; y finalmente construimos este MVP web para llevar esa visión a una experiencia usable.
+
+El resultado es una base reutilizable para que más personas puedan evaluar asistentes con confianza, trazabilidad y una ruta clara de mejora.

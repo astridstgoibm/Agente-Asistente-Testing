@@ -1,0 +1,354 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "ica": "https://ontology.ica-testing.org/",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "imports": "sro:imports",
+    "version": "schema:version",
+    "created": "schema:dateCreated",
+    "modified": "schema:dateModified"
+  },
+  "@graph": [
+    {
+      "id": "ica:ICATestingOntologyMaster",
+      "type": "sro:Ontology",
+      "name": "ICA Testing Ontology - Master",
+      "description": "Master ontology that imports and correlates all ICA testing components including assistants, test types, metrics, and relationships",
+      "version": "2.0.0",
+      "created": "2026-05-15",
+      "modified": "2026-05-15",
+      "imports": [
+        "test-types-extended.jsonld",
+        "metrics-extended.jsonld",
+        "platform-assistants.jsonld",
+        "specialized-assistants.jsonld",
+        "ica-testing-relationships.jsonld"
+      ],
+      "modules": {
+        "testTypes": {
+          "file": "test-types-extended.jsonld",
+          "entities": [
+            "ica:LocalizationTest",
+            "ica:AcceptanceTest",
+            "ica:RegressionTest",
+            "ica:CulturalContextTest",
+            "ica:AccessibilityTest"
+          ],
+          "states": [
+            "ica:TestPending",
+            "ica:TestInProgress",
+            "ica:TestPassed",
+            "ica:TestFailed",
+            "ica:TestBlocked"
+          ]
+        },
+        "metrics": {
+          "file": "metrics-extended.jsonld",
+          "entities": [
+            "ica:ComplianceMetric",
+            "ica:SatisfactionMetric",
+            "ica:IntegrationHealthMetric",
+            "ica:CoverageMetricExtended",
+            "ica:PerformanceMetricExtended"
+          ],
+          "states": [
+            "ica:MetricCollecting",
+            "ica:MetricAnalyzing",
+            "ica:MetricCompliant",
+            "ica:MetricNonCompliant",
+            "ica:MetricSatisfactory",
+            "ica:MetricUnsatisfactory",
+            "ica:IntegrationHealthy",
+            "ica:IntegrationDegraded",
+            "ica:IntegrationFailed",
+            "ica:CoverageAdequate",
+            "ica:CoverageInadequate",
+            "ica:PerformanceOptimal",
+            "ica:PerformanceDegraded"
+          ]
+        },
+        "platformAssistants": {
+          "file": "platform-assistants.jsonld",
+          "entities": [
+            "ica:WorkdayAssistant",
+            "ica:SalesforceAssistant",
+            "ica:SAPSuccessFactorsAssistant",
+            "ica:OracleApplicationsAssistant",
+            "ica:AdobeAssistant"
+          ],
+          "category": "Platform"
+        },
+        "specializedAssistants": {
+          "file": "specialized-assistants.jsonld",
+          "entities": [
+            "ica:SDLCBuildTestAssistant",
+            "ica:SDLCDiscoveryAssistant",
+            "ica:SDLCDeployManageAssistant",
+            "ica:SDLCDesignAssistant",
+            "ica:ProjectManagementAssistant",
+            "ica:FinanceTransformationAssistant",
+            "ica:QualityEngineeringAssistant",
+            "ica:DiscoveryAssistant",
+            "ica:MigrationAssistant",
+            "ica:ManageAssistant",
+            "ica:ModernizationAssistant",
+            "ica:BusinessOperationsAssistant",
+            "ica:EverydayAssistant",
+            "ica:AIGovernanceAssistant",
+            "ica:TalentFrameworksAssistant"
+          ],
+          "category": "Specialized",
+          "states": [
+            "ica:AssistantDevelopment",
+            "ica:AssistantTesting",
+            "ica:AssistantDeployed",
+            "ica:AssistantDeprecated"
+          ]
+        },
+        "relationships": {
+          "file": "ica-testing-relationships.jsonld",
+          "operations": [
+            "ica:HasTestSuite",
+            "ica:ContainsTestCase",
+            "ica:DependsOn",
+            "ica:BlockedBy",
+            "ica:Blocks",
+            "ica:RelatedTo",
+            "ica:ConflictsWith",
+            "ica:TracesTo",
+            "ica:HasValidation",
+            "ica:ProducesMetric",
+            "ica:MeasuresCompliance",
+            "ica:MeasuresSatisfaction",
+            "ica:MonitorsIntegration",
+            "ica:TracksCoverage",
+            "ica:MeasuresPerformance",
+            "ica:ValidatesLocalization",
+            "ica:ValidatesAccessibility",
+            "ica:ValidatesCulturalContext",
+            "ica:ValidatesAcceptance",
+            "ica:DetectsRegression",
+            "ica:MeetsCertificationCriteria",
+            "ica:RequiresMetric",
+            "ica:SupportsAssistantType",
+            "ica:IntegratesWith",
+            "ica:ContributesToCoverage"
+          ]
+        }
+      },
+      "correlationMap": {
+        "assistantToTests": {
+          "description": "Maps assistant types to their required test types",
+          "WorkdayAssistant": [
+            "ica:FunctionalTest",
+            "ica:SecurityTest",
+            "ica:IntegrationTest",
+            "ica:LocalizationTest",
+            "ica:ComplianceTest"
+          ],
+          "SalesforceAssistant": [
+            "ica:FunctionalTest",
+            "ica:UsabilityTest",
+            "ica:IntegrationTest",
+            "ica:PerformanceTest"
+          ],
+          "SAPSuccessFactorsAssistant": [
+            "ica:FunctionalTest",
+            "ica:UsabilityTest",
+            "ica:IntegrationTest",
+            "ica:AcceptanceTest"
+          ],
+          "OracleApplicationsAssistant": [
+            "ica:FunctionalTest",
+            "ica:PerformanceTest",
+            "ica:IntegrationTest",
+            "ica:SecurityTest"
+          ],
+          "AdobeAssistant": [
+            "ica:FunctionalTest",
+            "ica:PerformanceTest",
+            "ica:IntegrationTest",
+            "ica:UsabilityTest"
+          ],
+          "FinanceTransformationAssistant": [
+            "ica:FunctionalTest",
+            "ica:SecurityTest",
+            "ica:ComplianceTest",
+            "ica:AcceptanceTest",
+            "ica:IntegrationTest"
+          ],
+          "QualityEngineeringAssistant": [
+            "ica:FunctionalTest",
+            "ica:UsabilityTest",
+            "ica:IntegrationTest",
+            "ica:RegressionTest"
+          ],
+          "EverydayAssistant": [
+            "ica:FunctionalTest",
+            "ica:UsabilityTest",
+            "ica:LocalizationTest",
+            "ica:AccessibilityTest"
+          ]
+        },
+        "assistantToMetrics": {
+          "description": "Maps assistant types to their key metrics",
+          "WorkdayAssistant": [
+            "ica:AccuracyMetric",
+            "ica:ComplianceMetric",
+            "ica:SatisfactionMetric"
+          ],
+          "SalesforceAssistant": [
+            "ica:AccuracyMetric",
+            "ica:SatisfactionMetric",
+            "ica:LatencyMetric"
+          ],
+          "SAPSuccessFactorsAssistant": [
+            "ica:CoverageMetric",
+            "ica:AccuracyMetric"
+          ],
+          "OracleApplicationsAssistant": [
+            "ica:AccuracyMetric",
+            "ica:LatencyMetric",
+            "ica:ReliabilityMetric"
+          ],
+          "AdobeAssistant": [
+            "ica:AccuracyMetric",
+            "ica:SatisfactionMetric"
+          ],
+          "FinanceTransformationAssistant": [
+            "ica:AccuracyMetric",
+            "ica:ComplianceMetric"
+          ],
+          "QualityEngineeringAssistant": [
+            "ica:CoverageMetric",
+            "ica:QualityMetric"
+          ],
+          "EverydayAssistant": [
+            "ica:SatisfactionMetric"
+          ]
+        },
+        "testToMetrics": {
+          "description": "Maps test types to metrics they produce",
+          "LocalizationTest": [
+            "ica:AccuracyMetric",
+            "ica:SatisfactionMetric"
+          ],
+          "AcceptanceTest": [
+            "ica:SatisfactionMetric"
+          ],
+          "RegressionTest": [
+            "ica:AccuracyMetric",
+            "ica:CoverageMetric"
+          ],
+          "CulturalContextTest": [
+            "ica:AccuracyMetric",
+            "ica:SatisfactionMetric"
+          ],
+          "AccessibilityTest": [
+            "ica:ComplianceMetric",
+            "ica:SatisfactionMetric"
+          ],
+          "PerformanceTest": [
+            "ica:PerformanceMetricExtended",
+            "ica:LatencyMetric"
+          ],
+          "IntegrationTest": [
+            "ica:IntegrationHealthMetric",
+            "ica:ReliabilityMetric"
+          ]
+        },
+        "certificationLevels": {
+          "description": "Certification levels and their requirements",
+          "Basic": {
+            "requirementCoverage": 0.80,
+            "intentAccuracy": 0.90,
+            "responseTime": 3000,
+            "uptime": 0.99,
+            "requiredTests": [
+              "ica:FunctionalTest",
+              "ica:SecurityTest"
+            ]
+          },
+          "Standard": {
+            "requirementCoverage": 0.90,
+            "intentAccuracy": 0.95,
+            "responseTime": 2000,
+            "uptime": 0.995,
+            "requiredTests": [
+              "ica:FunctionalTest",
+              "ica:PerformanceTest",
+              "ica:SecurityTest",
+              "ica:IntegrationTest",
+              "ica:UsabilityTest"
+            ]
+          },
+          "Advanced": {
+            "requirementCoverage": 0.95,
+            "intentAccuracy": 0.97,
+            "responseTime": 1500,
+            "uptime": 0.999,
+            "requiredTests": [
+              "ica:FunctionalTest",
+              "ica:PerformanceTest",
+              "ica:SecurityTest",
+              "ica:IntegrationTest",
+              "ica:UsabilityTest",
+              "ica:RegressionTest",
+              "ica:LocalizationTest",
+              "ica:AccessibilityTest"
+            ],
+            "requiredCompliance": [
+              "GDPR",
+              "SOC2"
+            ]
+          },
+          "Expert": {
+            "requirementCoverage": 0.98,
+            "intentAccuracy": 0.99,
+            "responseTime": 1000,
+            "uptime": 0.9999,
+            "requiredTests": [
+              "ica:FunctionalTest",
+              "ica:PerformanceTest",
+              "ica:SecurityTest",
+              "ica:IntegrationTest",
+              "ica:UsabilityTest",
+              "ica:RegressionTest",
+              "ica:LocalizationTest",
+              "ica:AccessibilityTest",
+              "ica:CulturalContextTest",
+              "ica:AcceptanceTest"
+            ],
+            "requiredCompliance": [
+              "GDPR",
+              "HIPAA",
+              "SOC2",
+              "ISO_27001"
+            ]
+          }
+        }
+      },
+      "usageInstructions": {
+        "importOrder": [
+          "1. Load test-types-extended.jsonld for test type definitions",
+          "2. Load metrics-extended.jsonld for metric definitions",
+          "3. Load platform-assistants.jsonld for platform assistant types",
+          "4. Load specialized-assistants.jsonld for specialized assistant types",
+          "5. Load ica-testing-relationships.jsonld for operation definitions",
+          "6. Load this master file to see complete correlations"
+        ],
+        "visualization": {
+          "assistantView": "Shows all assistant types with their states and transitions",
+          "testView": "Shows all test types and their relationships (depends, blocks, conflicts)",
+          "metricView": "Shows all metrics and how they relate to tests and assistants",
+          "relationshipView": "Shows all operations connecting entities",
+          "certificationView": "Shows certification criteria and requirements"
+        }
+      }
+    }
+  ]
+}

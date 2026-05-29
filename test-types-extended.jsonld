@@ -1,0 +1,337 @@
+{
+  "@context": {
+    "sro": "http://example.org/sro#",
+    "ica": "https://ontology.ica-testing.org/",
+    "schema": "http://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "attributes": "sro:attributes",
+    "identityKey": "sro:identityKey",
+    "humanRef": "sro:humanRef",
+    "invariant": "sro:invariant",
+    "hasState": {
+      "@id": "sro:hasState",
+      "@type": "@id"
+    },
+    "initialState": {
+      "@id": "sro:initialState",
+      "@type": "@id"
+    },
+    "terminalStates": {
+      "@id": "sro:terminalStates",
+      "@type": "@id"
+    },
+    "relatesTo": {
+      "@id": "sro:relatesTo",
+      "@type": "@id"
+    },
+    "emitsEvent": {
+      "@id": "sro:emitsEvent",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "sro:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "sro:to",
+      "@type": "@id"
+    },
+    "precondition": "sro:precondition",
+    "postcondition": "sro:postcondition",
+    "Entity": "sro:Entity",
+    "Operation": "sro:Operation",
+    "State": "sro:State"
+  },
+  "@graph": [
+    {
+      "id": "ica:LocalizationTest",
+      "type": "Entity",
+      "name": "LocalizationTest",
+      "description": "Tests that validate language, regional, and cultural adaptations of the ICA assistant",
+      "identityKey": "testCaseId: UUID",
+      "humanRef": "testCaseCode",
+      "attributes": {
+        "testCaseId": "string",
+        "testCaseCode": "string",
+        "testName": "string",
+        "description": "string",
+        "targetLocale": "string",
+        "localizationAspect": "LANGUAGE|DATE_FORMAT|CURRENCY|CULTURAL_NORMS|NUMBER_FORMAT",
+        "translationQuality": "number",
+        "culturalAppropriatenessScore": "number",
+        "characterSetSupport": "string",
+        "rightToLeftSupport": "boolean",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "PENDING|IN_PROGRESS|PASSED|FAILED|BLOCKED"
+      },
+      "invariant": [
+        "testCaseCode must be unique",
+        "targetLocale must follow ISO 639-1 format (e.g., ja-JP, es-MX)",
+        "translationQuality must be between 0 and 1",
+        "culturalAppropriatenessScore must be between 0 and 1"
+      ],
+      "hasState": [
+        "ica:TestPending",
+        "ica:TestInProgress",
+        "ica:TestPassed",
+        "ica:TestFailed",
+        "ica:TestBlocked"
+      ],
+      "initialState": "ica:TestPending",
+      "terminalStates": [
+        "ica:TestPassed",
+        "ica:TestFailed"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:ICAAssistant",
+        "ica:Validation"
+      ],
+      "emitsEvent": [
+        "ica:TestExecuted",
+        "ica:TestPassed",
+        "ica:TestFailed"
+      ]
+    },
+    {
+      "id": "ica:AcceptanceTest",
+      "type": "Entity",
+      "name": "AcceptanceTest",
+      "description": "Tests that validate business acceptance criteria and stakeholder requirements",
+      "identityKey": "testCaseId: UUID",
+      "humanRef": "testCaseCode",
+      "attributes": {
+        "testCaseId": "string",
+        "testCaseCode": "string",
+        "testName": "string",
+        "description": "string",
+        "acceptanceCriteria": "string",
+        "stakeholder": "string",
+        "businessValue": "string",
+        "acceptanceStatus": "ACCEPTED|REJECTED|CONDITIONAL|PENDING_REVIEW",
+        "signOffRequired": "boolean",
+        "acceptanceDate": "string|null",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "PENDING|IN_PROGRESS|PASSED|FAILED|BLOCKED"
+      },
+      "invariant": [
+        "testCaseCode must be unique",
+        "acceptanceCriteria must be clearly defined",
+        "stakeholder must be identified",
+        "If acceptanceStatus is ACCEPTED, acceptanceDate must be set"
+      ],
+      "hasState": [
+        "ica:TestPending",
+        "ica:TestInProgress",
+        "ica:TestPassed",
+        "ica:TestFailed",
+        "ica:TestBlocked"
+      ],
+      "initialState": "ica:TestPending",
+      "terminalStates": [
+        "ica:TestPassed",
+        "ica:TestFailed"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:ICAAssistant",
+        "ica:Stakeholder"
+      ],
+      "emitsEvent": [
+        "ica:TestExecuted",
+        "ica:AcceptanceCriteriaValidated",
+        "ica:StakeholderApprovalReceived"
+      ]
+    },
+    {
+      "id": "ica:RegressionTest",
+      "type": "Entity",
+      "name": "RegressionTest",
+      "description": "Tests that validate no degradation in functionality after changes",
+      "identityKey": "testCaseId: UUID",
+      "humanRef": "testCaseCode",
+      "attributes": {
+        "testCaseId": "string",
+        "testCaseCode": "string",
+        "testName": "string",
+        "description": "string",
+        "baselineVersion": "string",
+        "regressionScope": "FULL|PARTIAL|TARGETED|SMOKE",
+        "changedComponents": "string",
+        "regressionRisk": "HIGH|MEDIUM|LOW",
+        "automationLevel": "number",
+        "regressionStrategy": "RETEST_ALL|RETEST_RISKY|SELECTIVE",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "PENDING|IN_PROGRESS|PASSED|FAILED|BLOCKED"
+      },
+      "invariant": [
+        "testCaseCode must be unique",
+        "baselineVersion must be specified",
+        "automationLevel must be between 0 and 1",
+        "changedComponents must be documented"
+      ],
+      "hasState": [
+        "ica:TestPending",
+        "ica:TestInProgress",
+        "ica:TestPassed",
+        "ica:TestFailed",
+        "ica:TestBlocked"
+      ],
+      "initialState": "ica:TestPending",
+      "terminalStates": [
+        "ica:TestPassed",
+        "ica:TestFailed"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:ICAAssistant",
+        "ica:TestCase"
+      ],
+      "emitsEvent": [
+        "ica:RegressionDetected",
+        "ica:RegressionTestPassed",
+        "ica:RegressionTestFailed"
+      ]
+    },
+    {
+      "id": "ica:CulturalContextTest",
+      "type": "Entity",
+      "name": "CulturalContextTest",
+      "description": "Tests that validate cultural sensitivity and appropriateness of assistant responses",
+      "identityKey": "testCaseId: UUID",
+      "humanRef": "testCaseCode",
+      "attributes": {
+        "testCaseId": "string",
+        "testCaseCode": "string",
+        "testName": "string",
+        "description": "string",
+        "culturalContext": "string",
+        "culturalNorms": "string",
+        "formalityLevel": "FORMAL|SEMI_FORMAL|INFORMAL|CONTEXT_DEPENDENT",
+        "hierarchyRespect": "boolean",
+        "communicationStyle": "DIRECT|INDIRECT|HIGH_CONTEXT|LOW_CONTEXT",
+        "honorificsUsage": "string|null",
+        "tabooTopics": "string|null",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "PENDING|IN_PROGRESS|PASSED|FAILED|BLOCKED"
+      },
+      "invariant": [
+        "testCaseCode must be unique",
+        "culturalContext must be specified",
+        "culturalNorms must be documented",
+        "formalityLevel must match cultural context requirements"
+      ],
+      "hasState": [
+        "ica:TestPending",
+        "ica:TestInProgress",
+        "ica:TestPassed",
+        "ica:TestFailed",
+        "ica:TestBlocked"
+      ],
+      "initialState": "ica:TestPending",
+      "terminalStates": [
+        "ica:TestPassed",
+        "ica:TestFailed"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:ICAAssistant",
+        "ica:LocalizationTest"
+      ],
+      "emitsEvent": [
+        "ica:CulturalValidationCompleted",
+        "ica:CulturalIssueDetected"
+      ]
+    },
+    {
+      "id": "ica:AccessibilityTest",
+      "type": "Entity",
+      "name": "AccessibilityTest",
+      "description": "Tests that validate accessibility compliance and support for assistive technologies",
+      "identityKey": "testCaseId: UUID",
+      "humanRef": "testCaseCode",
+      "attributes": {
+        "testCaseId": "string",
+        "testCaseCode": "string",
+        "testName": "string",
+        "description": "string",
+        "accessibilityStandard": "WCAG_2_1|WCAG_2_2|SECTION_508|EN_301_549|ADA",
+        "assistiveTechnology": "string",
+        "accessibilityLevel": "A|AA|AAA",
+        "accessibilityScore": "number",
+        "keyboardNavigation": "boolean",
+        "screenReaderCompatibility": "boolean",
+        "colorContrastRatio": "number",
+        "alternativeText": "boolean",
+        "priority": "CRITICAL|HIGH|MEDIUM|LOW",
+        "status": "PENDING|IN_PROGRESS|PASSED|FAILED|BLOCKED"
+      },
+      "invariant": [
+        "testCaseCode must be unique",
+        "accessibilityStandard must be specified",
+        "accessibilityScore must be between 0 and 100",
+        "colorContrastRatio must meet WCAG requirements (4.5:1 for normal text)",
+        "If accessibilityLevel is AAA, all accessibility features must be enabled"
+      ],
+      "hasState": [
+        "ica:TestPending",
+        "ica:TestInProgress",
+        "ica:TestPassed",
+        "ica:TestFailed",
+        "ica:TestBlocked"
+      ],
+      "initialState": "ica:TestPending",
+      "terminalStates": [
+        "ica:TestPassed",
+        "ica:TestFailed"
+      ],
+      "relatesTo": [
+        "ica:TestSuite",
+        "ica:Requirement",
+        "ica:ICAAssistant",
+        "ica:ComplianceMetric"
+      ],
+      "emitsEvent": [
+        "ica:AccessibilityValidated",
+        "ica:AccessibilityIssueFound"
+      ]
+    },
+    {
+      "id": "ica:TestPending",
+      "type": "State",
+      "name": "TestPending",
+      "description": "Test is pending execution"
+    },
+    {
+      "id": "ica:TestInProgress",
+      "type": "State",
+      "name": "TestInProgress",
+      "description": "Test is currently being executed"
+    },
+    {
+      "id": "ica:TestPassed",
+      "type": "State",
+      "name": "TestPassed",
+      "description": "Test has passed all validations"
+    },
+    {
+      "id": "ica:TestFailed",
+      "type": "State",
+      "name": "TestFailed",
+      "description": "Test has failed one or more validations"
+    },
+    {
+      "id": "ica:TestBlocked",
+      "type": "State",
+      "name": "TestBlocked",
+      "description": "Test is blocked by dependencies or issues"
+    }
+  ]
+}
